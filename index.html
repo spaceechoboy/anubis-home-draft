@@ -555,7 +555,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 @property --nwa{syntax:'<angle>';inherits:false;initial-value:0deg}
 .nw-top{box-shadow:0 24px 60px -18px rgba(0,0,0,.75);isolation:isolate}
 .nw-top::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
-  background:conic-gradient(from var(--nwa),rgba(155,227,86,.16) 0deg,rgba(155,227,86,.16) 250deg,rgba(95,224,200,.55) 300deg,#d9ffb0 335deg,rgba(155,227,86,.9) 345deg,rgba(155,227,86,.16) 360deg);
+  background:conic-gradient(from var(--nwa),transparent 0deg,transparent 250deg,rgba(95,224,200,.55) 300deg,#d9ffb0 335deg,rgba(155,227,86,.9) 345deg,transparent 360deg); 
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nwspin 9s linear infinite}
 .nw-top::after{content:"";position:absolute;inset:7px;border-radius:12px;pointer-events:none;z-index:2;
   background:
@@ -567,7 +567,12 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 .nw-top{padding:20px}
 .nw-top::after{display:none} 
 @keyframes nwspin{to{--nwa:360deg}}
-@media (prefers-reduced-motion:reduce){.nw-top::before{animation:none;--nwa:200deg}}
+
+.nwg{position:absolute;inset:-3px;border-radius:21px;pointer-events:none;z-index:0;filter:blur(6px);opacity:.8}
+.nwg i{position:absolute;inset:0;border-radius:inherit;padding:4px;
+  background:conic-gradient(from var(--nwa),transparent 0deg,transparent 255deg,rgba(95,224,200,.5) 300deg,#c8ff8f 335deg,rgba(155,227,86,.85) 345deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nwspin 9s linear infinite}
+@media (prefers-reduced-motion:reduce){.nw-top::before,.nwg i{animation:none;--nwa:200deg}}
 @media (max-width:760px){.nw-top{padding:16px}.nw-top::after{inset:5px}}
 
 
@@ -1091,7 +1096,7 @@ const nwBody = () => {
   return `<div class="nw">
   <div class="nw-c nw-news"><div class="nw-h"><h3>${T('최근 소식','News')}</h3><a href="${href(NOTICE)}">${T('전체','All')} ${I.arrow}</a></div>
     <ol>${news.map(n=>`<li><a href="${post(NOTICE,n.id)}"${tl(n.t)}><span class="ttl clamp2">${esc(TT(n.t))}</span><span class="mt mono">${n.kind} · ${n.d}</span></a></li>`).join('')}</ol></div>
-  <div class="nw-c nw-top" aria-label="${T('가장 최근 글','Latest')}">
+  <div class="nw-c nw-top" aria-label="${T('가장 최근 글','Latest')}"><span class="nwg" aria-hidden="true"><i></i></span>
     <a class="ft" href="${post(NOTICE,fN.id)}">${cover(fN.p)}</div><span class="vt"><span class="tg on">${T('최근 소식','Latest news')}</span><b class="clamp2">${esc(TT(fN.t))}</b><span class="mt mono">${fN.d}${fN.time?' '+fN.time:''} · ${T('조회','views')} ${fN.views}</span></span></a>
     <a class="ft" href="${post(MEET,fV.id)}">${cover(fV.p)}<span class="du mono">${fV.dur}</span><span class="pl" aria-hidden="true">${I.play||'▶'}</span></div><span class="vt"><span class="tg on">${T('최근 영상','Latest video')}</span><b class="clamp2">${esc(TT(fV.t))}</b><span class="mt mono">${fV.d} · ${fV.sum?esc(fV.sum):fV.kind}</span></span></a>
   </div>
