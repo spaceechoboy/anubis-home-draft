@@ -621,7 +621,21 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 @keyframes tbhop{0%{transform:translateY(0)}22%{transform:translateY(-9px) scaleY(1.04)}42%{transform:translateY(0) scaleY(.94)}60%{transform:translateY(-4px)}78%{transform:translateY(0)}100%{transform:none}}
 
 
-.nw-top{background:linear-gradient(160deg,#0d1a12,#070d09 70%)}
+.nw-top{background:linear-gradient(160deg,#0a130d,#050907 70%)} 
+
+
+@media (min-width:1101px){
+  .nw{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:stretch}
+  .nw-top{margin:-14px 0;padding:18px;gap:12px}
+  .nw-top .cov{aspect-ratio:2.35/1}
+  .nw-top .ft+.ft{padding-top:12px}
+}
+.nw-c{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+@media (hover:hover) and (pointer:fine){
+  .nw-c:hover{transform:scale(1.015)}
+  .nw-top:hover{transform:scale(1.012)}
+}
+@media (prefers-reduced-motion:reduce){.nw-c{transition:none}.nw-c:hover,.nw-top:hover{transform:none}}
 @media (max-width:359px){.marks .row{gap:10px 4px;padding:0 10px 6px}.marks b{font-size:.8rem}.marks a>span:last-child,.marks a>span:last-child>span{font-size:.56rem}}
 </style>
 </head>
