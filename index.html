@@ -719,6 +719,7 @@ const hero = `<section class="hero"><div class="orb" aria-hidden="true"><i></i><
   ${HL[hk][2]?`<p class="tagline">${HL[hk][2]}</p>`:''}<h1>${HL[hk][1]}</h1>
   <div class="cta"><a class="sec" href="${href('자료실')}">자료실 둘러보기</a><a class="pri" href="${SITE}My-Page">온체인 조회하기 ${I.arrow}</a></div>
 </div></section>`;
+
 const marks = `<section class="marks"><small>아누비스 생태계 시세 · ${D.asOf}</small><div class="row">${tk.map(t=>`<a href="${SITE}prices"><span class="sy"><img src="sym/${{AiLGNS:'ailgns',LGNS:'lgns',gLGNS:'glgns',A:'a'}[t.sym]}.webp" alt="">${t.chain==='폴리곤'?'<img class="ch" src="sym/polygon.webp" alt="폴리곤">':''}</span><b>${t.sym}</b><span>${t.v} <span class="${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></span></a>`).join('')}</div></section>`;
 
 const LOGO = 'https://anubisguide.com/assets/splash/logo.webp';
@@ -1106,7 +1107,7 @@ const bottom = `<section class="sec lw bot pop" aria-labelledby="pop-h"><div cla
   <div class="per" role="tablist" aria-label="기간"><button role="tab" id="pt-week" aria-controls="pp-week" aria-selected="true">주간</button><button role="tab" id="pt-month" aria-controls="pp-month" aria-selected="false">월간</button></div></div>
   ${popList('week',P.week)}${popList('month',P.month)}</section>`;
 
-document.getElementById('main').innerHTML = `<h1 class="sr">아누비스 가이드 홈</h1>${hero}${marks}${now}${library}${bottom}`;
+document.getElementById('main').innerHTML = `<h1 class="sr">아누비스 가이드 홈</h1>${hero}${now}${library}${bottom}`;
 
 
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1165,7 +1166,7 @@ document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.ch
   addEventListener('scroll',glow,{passive:true}); addEventListener('resize',()=>{ place(); glow(); });
 })();
 if(mhk!=='x') window.MHERO?.(mhk);
-const protoHtml = () => `<span class="g"><span>모바일 히어로</span>${Object.entries(MH).map(([k,n])=>`<a href="${link('mh',k)}" aria-current="${k===mhk}" title="${n}">${k.toUpperCase()}</a>`).join('')}</span><span class="g"><span>바탕</span>${Object.entries(BGK).slice(0,3).map(([k,n])=>`<a href="${link('b',k)}" aria-current="${k===bgk}" title="${n}">${k.replace('k','B')}</a>`).join('')}</span>`; 
+const protoHtml = () => `<span class="g"><span>모바일 히어로</span>${Object.entries(MH).map(([k,n])=>`<a href="${link('mh',k)}" aria-current="${k===mhk}" title="${n}">${k.toUpperCase()}</a>`).join('')}</span>`; 
 (()=>{ const im=document.querySelector('.orb img.s3d'); if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const still=im.getAttribute('src'), loop=im.dataset.loop; let pre=null;
   new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!pre){ pre=new Image(); pre.onload=()=>{ if(im.dataset.vis==='1') im.src=loop; }; pre.src=loop; } else im.src=loop; im.dataset.vis='1'; } else { im.dataset.vis='0'; im.src=still; } }),{threshold:.2}).observe(im);
