@@ -49,6 +49,8 @@ body{background:#080e0d;position:relative;isolation:isolate}
   background:conic-gradient(from calc(var(--la) - 70deg),rgb(255 255 255/0) 0deg,rgb(244 250 255/calc(var(--li)*.98)) 70deg,rgb(255 255 255/0) 140deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .fl .ic{position:relative}
+
+@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference){.hero .fl{transition:scale .32s cubic-bezier(.34,1.56,.64,1)}.hero .fl:hover{scale:1.1;z-index:3}}
 .fl .ic::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 130% at var(--fx,50%) var(--fy,-30%),rgb(255 255 255/calc(var(--li)*.11)),rgb(255 255 255/0) 60%)}
 
 .marks{text-align:center;padding:8px 0 0}
@@ -1235,7 +1237,15 @@ if(mhk!=='x') window.MHERO?.(mhk);
     if(ptr){ tx=W/2+(ptr.x-W/2)*EXT; ty=H/2+(ptr.y-H/2)*EXT; tp=1; } else { const a=autoL(now); if(a){ tx=a.x; ty=a.y; tp=1; } }
     if(LS.p<.02&&tp>0){ LS.x=tx; LS.y=ty; }
     const k=1-Math.exp(-dt*(ptr?4.5:10)); LS.x+=(tx-LS.x)*k; LS.y+=(ty-LS.y)*k; LS.p+=(tp-LS.p)*(1-Math.exp(-dt*3));
-    shade(LS); run(); };
+    shade(LS); nudge(dt); run(); };
+  
+  const R=190, PUSH=26, KS=170, DMP=11;
+  tiles.forEach(t=>{ t.ox=0; t.oy=0; t.vx=0; t.vy=0; });
+  const nudge=dt=>{ for(const t of tiles){ let gx=0, gy=0;
+      if(ptr){ const dx=t.x-ptr.x, dy=t.y-ptr.y, d=Math.hypot(dx,dy)||1; if(d<R){ const f=Math.pow(1-d/R,2)*PUSH; gx=dx/d*f; gy=dy/d*f; } }
+      t.vx+=((gx-t.ox)*KS-t.vx*DMP)*dt; t.vy+=((gy-t.oy)*KS-t.vy*DMP)*dt; t.ox+=t.vx*dt; t.oy+=t.vy*dt;
+      if(Math.abs(t.ox)+Math.abs(t.oy)+Math.abs(t.vx)+Math.abs(t.vy)<.02){ t.ox=t.oy=t.vx=t.vy=0; }
+      t.el.style.translate=`${t.ox.toFixed(2)}px ${t.oy.toFixed(2)}px`; } };
   const on=()=>innerWidth>760&&vis&&!document.hidden&&!RMq.matches;
   const run=()=>{ if(on()){ if(!raf) raf=requestAnimationFrame(step); } else { last=0; if(raf){ cancelAnimationFrame(raf); raf=0; }
     if(RMq.matches&&innerWidth>760){ measure(); shade({x:.12*W,y:-.05*H,p:1}); } } };
