@@ -23,8 +23,11 @@ body{background:#080e0d;position:relative;isolation:isolate}
 .chip .up{color:var(--lime)}.chip .dn{color:#ff7a6b}
 .hero h1{margin:0;font-size:3.1rem;line-height:1.16;font-weight:800;letter-spacing:-.045em;color:var(--t-strong)}
 .hero h1 em{font-style:normal;color:var(--lime)}
+
+.sec>h2 em,.brw>h2 em{font-style:normal;color:var(--lime)}
 .hero p{margin:0;max-width:52ch;font-size:1.02rem;line-height:1.65;color:var(--t-muted)}
-.cta{display:flex;gap:10px;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px} 
+@media (max-width:760px){.cta .pri{order:-1}} 
 .cta a{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;font-weight:700;font-size:.92rem}
 .cta .sec{background:var(--glass-hi);box-shadow:var(--rim);color:var(--t-strong)}
 .cta .pri{background:var(--lime);color:#08150a}
@@ -117,6 +120,11 @@ body{background:#080e0d;position:relative;isolation:isolate}
 .pop .sec-h h2{font-size:1.32rem}
 .pop ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .pop ol[hidden]{display:none}
+
+.pop:not(.open) li:nth-child(n+6){display:none}
+.pop-more{display:flex;align-items:center;gap:6px;margin:18px auto 0;height:38px;padding:0 18px;border:0;border-radius:999px;background:var(--glass-hi);box-shadow:var(--rim);color:var(--t-sec);font:600 .84rem/1 inherit;cursor:pointer}
+.pop-more:hover{color:var(--t-strong)}.pop-more svg{width:14px;height:14px;transition:transform .25s}
+.pop.open .pop-more svg{transform:rotate(180deg)}
 .pop li a{position:relative;display:grid;gap:10px;align-content:start}
 .pop .ttl{font-weight:700;color:var(--t-strong);line-height:1.42}
 .pop a:hover .ttl{color:var(--lime-300)}
@@ -245,7 +253,8 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 @media (max-width:1240px){.sf-top{grid-template-columns:repeat(3,minmax(0,1fr))}.sf-top>:first-child{grid-column:1/-1}}
 @media (max-width:760px){.sf{margin-top:40px;padding-top:32px}.sf-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
 
-@media (max-width:760px){.sf-m{display:none}.sf-top{grid-template-columns:minmax(0,1fr);gap:22px}.sf h3{margin-bottom:10px}.sf-bot{margin-top:24px}}
+.sf-q{display:none}
+@media (max-width:760px){.sf-q{display:block}.sf-q ul{display:flex;flex-wrap:wrap;gap:10px 18px}.sf-m{display:none}.sf-top{grid-template-columns:minmax(0,1fr);gap:22px}.sf h3{margin-bottom:10px}.sf-bot{margin-top:24px}}
 .foot{margin-top:0;border-top:0;padding-top:14px}
 @media (max-width:900px){.grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -552,6 +561,8 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 .nw-c{background:var(--glass);box-shadow:var(--rim);border-radius:18px;padding:18px 18px 12px;min-width:0}
 .nw-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .nw-h h3{font-size:1rem;font-weight:700;color:var(--t-strong)}
+.nw-news .nw-h,.nw-vid .nw-h{position:relative;padding-bottom:10px;margin-bottom:2px} 
+.nw-news .nw-h::after,.nw-vid .nw-h::after{content:'';position:absolute;left:0;bottom:0;width:36px;height:1px;background:rgba(255,255,255,.12)}
 .nw-h a{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;color:var(--t-muted)}.nw-h a svg{width:13px;height:13px}
 .nw .tg{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(155,227,86,.16);color:#b9ef82;margin-bottom:6px}
 .nw .mt{display:block;font-size:.72rem;color:var(--t-muted);margin-top:4px}
@@ -719,7 +730,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 </script>
 <header class="hd"><div class="wrap">
   <a class="brand" href="https://anubisguide.com/#/Home"><img src="https://anubisguide.com/assets/splash/logo.webp" alt=""><b>아누비스 가이드</b><i aria-hidden="true"></i></a>
-  <nav class="tabs" aria-label="주 메뉴"><a href="#" aria-current="page">홈</a><a href="prices/">시세</a><a href="library/">자료실</a><a href="community/">커뮤니티</a><a href="my-info/">내 정보</a></nav>
+  <nav class="tabs" aria-label="주 메뉴"><a href="#" aria-current="page">홈</a><a href="https://anubisguide.com/#/prices">시세</a><a href="https://anubisguide.com/#/%EC%9E%90%EB%A3%8C%EC%8B%A4">자료실</a><a href="https://anubisguide.com/#/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0">커뮤니티</a><a href="https://anubisguide.com/#/My-Page">내 정보</a></nav>
   <div class="util">
     <a class="pill line" href="#">지갑 연결</a>
     <button class="ib" aria-label="검색" id="ic-search"></button>
@@ -746,9 +757,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 (function(){
 const D = window.AG_DATA, F = window.AG_FRONT, P = window.AG_POP;
 const SITE = 'https://anubisguide.com/#/';
-// 팀 공유 시안(2026-12-07): 네 화면은 운영 사이트 대신 같은 시안 사이트의 리뉴얼 시안으로 보낸다.
-const DRAFT = [['prices','prices/'],['시세','prices/'],['자료실','library/'],['교육실','library/'],['커뮤니티','community/'],['My-Page','my-info/']];
-const href = r => { const d = DRAFT.find(([k]) => r === k || r.startsWith(k + '/')); return d ? d[1] : SITE + encodeURI(r); };
+const href = r => SITE + encodeURI(r);
 const post = (board, id) => href(board) + '/' + id;
 const asset = p => `https://assets.anubisguide.com/${p}?v=2`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -770,7 +779,7 @@ const I = {
 document.getElementById('ic-search').innerHTML = I.search;
 document.getElementById('ic-menu').innerHTML = I.menu;
 document.getElementById('tk').innerHTML = `<span class="live">LIVE</span>` + D.ticker.map(t =>
-  `<a class="tki" href="${href('prices')}"><span class="n"><span class="c">${t.chain}</span><span class="s">${t.sym}</span></span><span class="v">${t.v}<small>DAI</small></span><span class="p ${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></a>`).join('');
+  `<a class="tki" href="${SITE}prices"><span class="n"><span class="c">${t.chain}</span><span class="s">${t.sym}</span></span><span class="v">${t.v}<small>DAI</small></span><span class="p ${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></a>`).join('');
 
 const cover = (p, alt='') => `<div class="cov"><img src="${asset(p)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`;
 const NOTICE='커뮤니티/공지사항', MEET='자료실/글로벌회의', COL='커뮤니티/편집장칼럼', DEEP='자료실/심화자료';
@@ -810,23 +819,23 @@ document.body.classList.add(sk);
 const orbImg = sk==='s2' ? '<img class="s3d" src="sym3d/still.webp" data-loop="sym3d/loop.webp" alt="" width="280" height="280">' : '<img src="sym/ag-symbol.svg" alt="">';
 const hero = `<section class="hero"><div class="orb" aria-hidden="true"><i></i><i></i>${orbImg}</div><div class="lw" style="position:absolute;inset:0;max-width:1120px">${tiles}</div><div class="mh" id="mh"></div><div class="in">
   ${HL[hk][2]?`<p class="tagline">${HL[hk][2]}</p>`:''}<h1>${HL[hk][1]}</h1>
-  <div class="cta"><a class="sec" href="${href('자료실')}">자료실 둘러보기</a><a class="pri" href="${href('My-Page')}">온체인 조회하기 ${I.arrow}</a></div>
+  <div class="cta"><a class="sec" href="${href('자료실')}">자료실 둘러보기</a><a class="sec" href="${href('자료실/생태계컨트랙트')}">생태계 컨트랙트 목록</a><a class="pri" href="${href('dashboard')}">생태계 현황 ${I.arrow}</a></div>
 </div></section>`;
 
-const marks = `<section class="marks"><small>아누비스 생태계 시세 · ${D.asOf}</small><div class="row">${tk.map(t=>`<a href="${href('prices')}"><span class="sy"><img src="sym/${{AiLGNS:'ailgns',LGNS:'lgns',gLGNS:'glgns',A:'a'}[t.sym]}.webp" alt="">${t.chain==='폴리곤'?'<img class="ch" src="sym/polygon.webp" alt="폴리곤">':''}</span><b>${t.sym}</b><span>${t.v} <span class="${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></span></a>`).join('')}</div></section>`;
+const marks = `<section class="marks"><small>아누비스 생태계 시세 · ${D.asOf}</small><div class="row">${tk.map(t=>`<a href="${SITE}prices"><span class="sy"><img src="sym/${{AiLGNS:'ailgns',LGNS:'lgns',gLGNS:'glgns',A:'a'}[t.sym]}.webp" alt="">${t.chain==='폴리곤'?'<img class="ch" src="sym/polygon.webp" alt="폴리곤">':''}</span><b>${t.sym}</b><span>${t.v} <span class="${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></span></a>`).join('')}</div></section>`;
 
 const LOGO = 'https://anubisguide.com/assets/splash/logo.webp';
 const LN = qv.get('l')==='en' ? 'en' : 'ko';
 const GD = LN==='en' ? 'guide/en/' : 'guide/';
 const GUIDE = LN==='en' ? [
   ['guide/home.jpg','New home (draft)','Front-page draft · Korean only','front.html','새 시안 · 한국어만',LOGO,''],
-  [GD+'prices.jpg','Prices','Exchange rates · LGNS price · Rates · Calculator',href('prices'),'',LOGO,''],
+  [GD+'prices.jpg','Prices','Exchange rates · LGNS price · Rates · Calculator',SITE+'prices','',LOGO,''],
   [GD+'onchain.jpg','Ecosystem on-chain assets','Polygon and Anubis chain totals',href('dashboard'),'',LOGO,''],
   [GD+'library.jpg','Library','Global Meetings · Originals · Advanced · Beginner',href('자료실'),'',LOGO,''],
   [GD+'community.jpg','Community','Notices · Zoom class schedule · Columns',href('커뮤니티'),'',LOGO,''],
   [GD+'helix.jpg','HELIX Whitepaper, Made Easy','Independent explanation by Anubis Guide',href(wp.route),'','sym/helix.png','']] : [
   ['guide/home.jpg','바뀔 홈 화면','1면 편집형 시안 · 로컬','front.html','새 시안',LOGO,''],
-  [GD+'prices.jpg','시세','환율 · LGNS 시세 · 이율 · 통합 계산기',href('prices'),'',LOGO,''],
+  [GD+'prices.jpg','시세','환율 · LGNS 시세 · 이율 · 통합 계산기',SITE+'prices','',LOGO,''],
   [GD+'onchain.jpg','생태계 온체인 자산','폴리곤·아누비스 체인 자산 합계',href('dashboard'),'',LOGO,''],
   [GD+'library.jpg','자료실','글로벌 회의 · 자체 제작 영상 · 심화·초보 자료',href('자료실'),'',LOGO,''],
   [GD+'community.jpg','커뮤니티','공지사항 · 줌 강의 일정 · 칼럼',href('커뮤니티'),'',LOGO,''],
@@ -870,7 +879,7 @@ const SVC = [
    ds:T('LGNS·HELIX 시세와 이율을 한곳에서 보고, 통합 계산기로 계산합니다.','LGNS and HELIX prices and rates in one place, with an all-in-one calculator.'),
    ch:[T('LGNS 시세','LGNS price'),'HELIX',T('이율','Rates'),T('통합 계산기','Calculator'),T('시장 지수','Market index')],
    live:svTk.map(x=>`${x.sym} <b>${x.v}</b> DAI`).join(' · ')+` <small>${D.asOf}</small>`,
-   go:[T('시세 열기','Open prices'),href('prices')],dg:DG.price},
+   go:[T('시세 열기','Open prices'),SITE+'prices'],dg:DG.price},
   {c:'pu',k:T('자산 확인','ASSETS'),t:T('여러 지갑을 한 화면에서 본다','See several wallets on one screen'),
    ds:T('표시 지갑을 등록해 두면 지갑마다 따로 들어가지 않고 한 화면에 모아 봅니다. 생태계 전체 자산 현황도 함께.','Register display wallets and see them together, plus the whole-ecosystem asset view.'),
    ch:[T('표시 지갑 관리','Display wallets'),T('생태계 전체 자산 현황','Ecosystem assets'),T('온체인 자산','On-chain assets'),T('오늘의 리포트','Today’s report')],
@@ -941,7 +950,7 @@ const ST = {};
 
 
 ST.price = {c:'#9BE356', ic:'<path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/>',
-  k:T('시세와 계산','PRICES & MATH'), t:T('시세를 보고 바로 계산한다','Check prices, then calculate'), go:[T('시세 열기','Open prices'),()=>href('prices')],
+  k:T('시세와 계산','PRICES & MATH'), t:T('시세를 보고 바로 계산한다','Check prices, then calculate'), go:[T('시세 열기','Open prices'),()=>SITE+'prices'],
   pl:()=>`AiLGNS ${fmtP('AiLGNS',PR.tokens[0].price)} DAI`,
   src:()=>`${PR.asOf} · ${T('곡선은 시간봉 종가 24개를 직선으로 이음 · 세로 범위는 24시간 최저~최고 · 마지막 점은 15시 봉 종가라 판의 현재가와 다를 수 있음','24 hourly closes, straight segments')}`,
   TL:{ring:[0,.6], link:[.55,.35], plate:[.75,.65], curve:[2.0,1.8]},
@@ -1177,9 +1186,9 @@ const nwBody = () => {
   <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상·오디오','Video · Audio')}</h3><a href="${href('자료실')}">${T('자료실','Library')} ${I.arrow}</a></div>
     <ol>${vids.map(v=>`<li><a href="${post(MEET,v.id)}"${tl(v.t)}><span class="ttl clamp2">${esc(TT(v.t))}</span><span class="mt mono">${v.kind||'영상'} · ${v.d}</span></a></li>`).join('')}</ol></div>
   </div>`; };
-const BR = {now:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),'' ,null,null],
-            stage:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T('서비스마다 그 서비스가 보여 주는 것을 그린다 · 6편','Each service drawn as what it shows'),null,null],
-            svc:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T('서비스 6묶음 · 옆으로 넘겨 보기','6 service groups · swipe through'),null,null],
+const BR = {now:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News, videos & the <em>Guide</em> at a glance'),'' ,null,null],
+            stage:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News, videos & the <em>Guide</em> at a glance'),T('서비스마다 그 서비스가 보여 주는 것을 그린다 · 6편','Each service drawn as what it shows'),null,null],
+            svc:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News, videos & the <em>Guide</em> at a glance'),T('서비스 6묶음 · 옆으로 넘겨 보기','6 service groups · swipe through'),null,null],
             guide:['아누비스 가이드 둘러보기','지금 앱의 각 화면과 바뀔 홈 시안',GUIDE,['앱 열기',SITE+'Home']]};
 const brMode = BR[qv.get('g')] ? qv.get('g') : 'now';
 
@@ -1191,7 +1200,7 @@ const brBody = k => `<h2 id="ch-h">${BR.now[0]}</h2>
   <div class="brp"><div class="brp-now"${k==='now'?'':' inert aria-hidden="true"'}>${nwBody()}</div>${k==='now'?'':`<div class="brp-alt">${altBody(k)}</div>`}</div>`;
 const library = `<section class="sec lw brw" id="brw" aria-labelledby="ch-h">${brBody(brMode)}</section>`;
 
-const now = `<section class="sec lw"><h2>지금 아누비스에서</h2><div class="three">
+const now = `<section class="sec lw"><h2>지금, <em>아누비스</em>는</h2><div class="three">
   <a class="zoom" href="${href(D.zoom.route)}" aria-label="오늘의 줌 강의 — ${D.zoom.host} 강사, ${D.zoom.topic}, 오늘 ${D.zoom.time}"><span class="k">오늘의 줌 강의<span class="x">ZOOM</span></span><span class="zb"><span class="tile">${I.cam}</span><span class="who"><span class="nm">${D.zoom.host}<small>강사</small></span><span class="tp">${D.zoom.topic}</span></span><span class="when"><small>오늘</small>${D.zoom.time}</span></span></a>
   <a class="wp" href="${href(wp.route)}"><span class="k">추천<span class="x">HELIX</span></span><span class="bd"><span class="tile">${I.book}</span><span><strong>${wp.t}</strong><p>${wp.s}</p></span></span></a>
   <a class="otc" href="${otc.href}" target="_blank" rel="noopener"><span class="k">홍보<span class="x">ANUBIS GUIDE OTC</span></span><span class="art" aria-hidden="true"></span><span class="bd"><span class="tile">${I.swap}</span><span><strong>${otc.t}</strong><p>${otc.s} · 새 창</p></span><span class="go">${I.arrow}</span></span></a>
@@ -1200,7 +1209,7 @@ const now = `<section class="sec lw"><h2>지금 아누비스에서</h2><div clas
 const popList = (k, list) => `<ol id="pp-${k}" role="tabpanel" aria-labelledby="pt-${k}"${k==='month'?' hidden':''}>${list.map((x,i)=>`<li><a href="${post(x.board,x.id)}"><span class="no" aria-label="${i+1}위">${i+1}</span>${cover(x.p).replace(' loading="lazy"','')}</div><span><span class="ttl clamp2">${esc(x.t)}</span><span class="meta"><span>${x.kind}</span><span class="sep">·</span><span class="mono">${x.d}</span><span class="sep">·</span>조회 ${x.views.toLocaleString('ko-KR')}</span></span></a></li>`).join('')}</ol>`;
 const bottom = `<section class="sec lw bot pop" aria-labelledby="pop-h"><div class="sec-h"><h2 id="pop-h">인기 게시글</h2>
   <div class="per" role="tablist" aria-label="기간"><button role="tab" id="pt-week" aria-controls="pp-week" aria-selected="true">주간</button><button role="tab" id="pt-month" aria-controls="pp-month" aria-selected="false">월간</button></div></div>
-  ${popList('week',P.week)}${popList('month',P.month)}</section>`;
+  ${popList('week',P.week)}${popList('month',P.month)}<button class="pop-more" type="button" aria-expanded="false"><span>펼치기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>`;
 
 document.getElementById('main').innerHTML = `<h1 class="sr">아누비스 가이드 홈</h1>${hero}${now}${library}${bottom}`;
 
@@ -1234,6 +1243,7 @@ document.addEventListener('click', e => {
     else { np.inert=true; np.setAttribute('aria-hidden','true'); np.insertAdjacentHTML('afterend',`<div class="brp-alt">${altBody(k)}</div>`); }
     initSvc(); initStage(); fitAlt();
     history.replaceState(null,'',link('g',k)); document.getElementById('proto').innerHTML = protoHtml(); return; }
+  const pm = e.target.closest('.pop-more'); if (pm) { const sec=pm.closest('.pop'), o=sec.classList.toggle('open'); pm.setAttribute('aria-expanded',o); pm.firstElementChild.textContent=o?'접기':'펼치기'; return; }
   const t = e.target.closest('[role=tab]'); if (!t) return;
   const box = t.closest('section'); box.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
   box.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== t.getAttribute('aria-controls'));
@@ -1241,19 +1251,21 @@ document.addEventListener('click', e => {
 
 
 const SM = [['시세',[['HELIX','helix-market'],['LGNS 시세','prices'],['이율','시세/이율'],['통합 계산기','calc'],['온체인 자산','dashboard'],['시장 지수','markets']]],
-  ['자료실',[['글로벌 회의','자료실/글로벌회의'],['초보 자료실','자료실/LGNS가이드'],['기타 문서','자료실/기타문서'],['주요 플랫폼','자료실/주요플랫폼'],['FAQ','자료실/FAQ'],['교육실','교육실']]],
+  ['자료실',[['글로벌 회의','자료실/글로벌회의'],['초보 자료실','자료실/LGNS가이드'],['기타 문서','자료실/기타문서'],['주요 플랫폼','자료실/주요플랫폼'],['FAQ','자료실/FAQ'],['생태계 컨트랙트 주소','자료실/생태계컨트랙트'],['교육실','교육실']]],
   ['커뮤니티',[['공지 사항','커뮤니티/공지사항'],['칼럼','커뮤니티/편집장칼럼'],['공식 채널','커뮤니티/공식채널'],['DAO 활동 소식','커뮤니티/DAO활동소식'],['DAO 미디어','커뮤니티/DAO미디어']]],
   ['내 정보',[['설정','My-Page/설정'],['오늘의 리포트','My-Page/오늘의리포트'],['표시 지갑 관리','My-Page/표시지갑관리'],['후원하기','My-Page/구독서비스'],['문의','My-Page/문의'],['이용 약관','My-Page/이용약관']]]];
 const L = (t,u,ext) => `<li><a href="${u}"${ext?' target="_blank" rel="noopener"':''}>${t}</a></li>`;
+const QL = [['공지 사항','커뮤니티/공지사항'],['FAQ','자료실/FAQ'],['문의','My-Page/문의'],['설정','My-Page/설정'],['이용 약관','My-Page/이용약관']]; 
 const XA = [['아누비스 가이드','Anubis_Guide']]; 
 document.getElementById('sf').innerHTML = `<div class="lw"><div class="sf-top">
   <div><a class="brand" href="${SITE}Home"><img src="https://anubisguide.com/assets/splash/logo.webp" alt=""><b>아누비스 가이드</b></a>
     <p class="intro tri">NEWS<i></i>GUIDES<i></i>INSIGHTS</p></div>
   ${SM.map(([h,l])=>`<nav class="sf-m" aria-label="${h}"><h3>${h}</h3><ul>${l.map(([t,r])=>L(t,href(r))).join('')}</ul></nav>`).join('')}
+  <nav class="sf-q" aria-label="자주 찾는 곳"><h3>자주 찾는 곳</h3><ul>${QL.map(([t,r])=>L(t,href(r))).join('')}</ul></nav>
   <nav aria-label="공식 채널"><h3>공식 채널</h3><ul>${XA.map(([t,h])=>L(`<span class="x">X</span>${t}`,'https://x.com/'+h,1)).join('')}</ul></nav>
 </div><div class="sf-bot"><span>© 2026 아누비스 가이드</span></div></div>`;
 document.getElementById('foot').textContent = `Claude 별도 시안 · libraries.dev 홈 구조를 아누비스 가이드 재료로 옮김 — 바탕색·카드 투명도는 「내 정보」 탭 실측(로컬 앱 12.06, 별 하늘은 뺌), 시세 ${D.asOf}, 게시글·조회 수는 운영 공개 게시판 12.06 읽기, 생태계 앱 아이콘은 정본 심볼, 아누비스 체인 장면은 anubischain.ai 12.06 촬영.`;
-document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.chart,href('prices')],['자료실',I.book,href('자료실')],['커뮤니티',I.chat,href('커뮤니티')],['내 정보',I.user,href('My-Page')]]
+document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.chart,SITE+'prices'],['자료실',I.book,href('자료실')],['커뮤니티',I.chat,href('커뮤니티')],['내 정보',I.user,SITE+'My-Page']]
   .map(([t,ic,h,on])=>`<a href="${h}"${on?' aria-current="page"':''}>${ic}${t}</a>`).join('') + '<span class="pill" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>';
 (()=>{ const tb=document.getElementById('mtab'), links=[...tb.querySelectorAll('a')], dot=tb.querySelector('.dot'), pill=tb.querySelector('.pill');
   const cur=Math.max(0,links.findIndex(a=>a.getAttribute('aria-current')==='page'));
