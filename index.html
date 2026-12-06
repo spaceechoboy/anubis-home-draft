@@ -787,7 +787,7 @@ const wp = D.banners[0], otc = D.banners[1];
 const FAQ = [{"q": "아누비스 가이드는 어떤 앱인가요?", "a": "Awake Origin 프로젝트를 처음 접하는 분도 쉽게 이해하고 이용할 수 있도록 돕는 안내·교육 앱입니다. 쉽게 배우고, 안전하게 실행하고, 함께 확장하는 세 가지를 목표로 합니다. 여러 채널에 흩어져 있던 입출금 안내와 교육 자료, 공지, 시세와 지표를 한 곳에 모아 두었습니다."}, {"q": "이 앱에서 코인을 사거나 스테이킹할 수 있나요?", "a": "자산을 사고팔거나 옮기는 기능은 이 앱에 없습니다. 이 앱은 방법을 안내하는 곳이고, 실제 구매와 전송, 스테이킹은 거래소와 본인의 지갑, DApp에서 이루어집니다. 자료실의 초보 자료실이 그 과정을 실제 화면 캡처와 함께 순서대로 설명합니다."}, {"q": "지갑을 연결하면 앱이 무엇을 하나요?", "a": "지갑을 연결하면 앱은 주소와 잔액을 읽습니다. 연결 직후 로그인 서명을 한 번 요청하는데, 가스비가 들지 않고 자산이 옮겨지지도 않는 서명입니다. 이 앱은 송금을 요청하지 않습니다. 컴퓨터에서 이용하실 때는 WalletConnect를 권장하며, 이때 서명은 휴대폰에서 하고 컴퓨터에는 지갑 키를 넣지 않습니다."}, {"q": "개인키와 복구 문구를 앱이 보관하나요?", "a": "보관하지 않습니다. 개인키와 복구 문구는 사용자의 지갑에만 있고, 앱은 이를 요구하지도 저장하지도 않습니다. 복구 문구는 지갑을 되살릴 수 있는 유일한 수단이고 재발급이 되지 않으므로 사진 촬영과 클라우드 저장, 타인 공유를 하지 않으셔야 합니다. 운영자는 먼저 개인 메시지를 보내지 않으며, 개인키나 복구 문구를 묻는 계정은 전부 사기입니다."}, {"q": "공식 주소와 공식 채널은 어떻게 확인하나요?", "a": "자료실 기타 문서의 「생태계 컨트랙트 주소」는 가이드가 체인 기록과 공식 앱에서 확인한 컨트랙트·지갑 주소 목록입니다. 입금하거나 지갑에 토큰을 추가하기 전에 반드시 이 목록과 대조해 주세요. 공식 채널은 커뮤니티 탭의 공식 채널에 모아 두었고, 그 목록에 없는 계정은 공식이 아닙니다. 프로젝트가 받은 보안 감사 보고서 원문도 자료실에서 함께 보실 수 있습니다."}]; 
 const tk = D.ticker;
 const qv = new URLSearchParams(location.search);
-const link = (k,v) => { const q=new URLSearchParams(location.search); q.set(k,v); return '?'+q; };
+const link = (k,v) => { const q=new URLSearchParams(location.search); q.delete('g'); q.set(k,v); return '?'+q; };
 const BGK = {k1:'검녹 #080e0d (내 정보)',k2:'짙은 녹회 #101815',k3:'녹회 #192522 (앱 일반 화면)',k4:'밝은 녹회 #232d29',k5:'중립 먹색 #121313'};
 const bgk = BGK[qv.get('b')] ? qv.get('b') : 'k1';
 const NK = {n1:'지금 모양',n2:'압축',n3:'한 판 목록',n4:'옆으로 넘김(모바일)',n5:'2단(모바일)'};
@@ -1190,7 +1190,7 @@ const BR = {now:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News
             stage:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News, videos & the <em>Guide</em> at a glance'),T('서비스마다 그 서비스가 보여 주는 것을 그린다 · 6편','Each service drawn as what it shows'),null,null],
             svc:[T('소식과 영상, <em>가이드</em> 한눈에 보기','News, videos & the <em>Guide</em> at a glance'),T('서비스 6묶음 · 옆으로 넘겨 보기','6 service groups · swipe through'),null,null],
             guide:['아누비스 가이드 둘러보기','지금 앱의 각 화면과 바뀔 홈 시안',GUIDE,['앱 열기',SITE+'Home']]};
-const brMode = BR[qv.get('g')] ? qv.get('g') : 'now';
+const brMode = 'now'; 
 
 const altBody = k => { const [,,list,more]=BR[k];
   return k==='stage'?stageBody():k==='svc'?svcBody():`<ul class="grid gl" id="gl">${list.map(card).join('')}</ul>
@@ -1242,7 +1242,7 @@ document.addEventListener('click', e => {
     if(k==='now'){ np.inert=false; np.removeAttribute('aria-hidden'); }
     else { np.inert=true; np.setAttribute('aria-hidden','true'); np.insertAdjacentHTML('afterend',`<div class="brp-alt">${altBody(k)}</div>`); }
     initSvc(); initStage(); fitAlt();
-    history.replaceState(null,'',link('g',k)); document.getElementById('proto').innerHTML = protoHtml(); return; }
+    return; } 
   const pm = e.target.closest('.pop-more'); if (pm) { const sec=pm.closest('.pop'), o=sec.classList.toggle('open'); pm.setAttribute('aria-expanded',o); pm.firstElementChild.textContent=o?'접기':'펼치기'; return; }
   const t = e.target.closest('[role=tab]'); if (!t) return;
   const box = t.closest('section'); box.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
