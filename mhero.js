@@ -134,21 +134,32 @@ host.addEventListener('pointerdown',e=>{const el=e.target.closest('.tile'); if(e
 host.addEventListener('pointerup',e=>{T.forEach(t=>t.ts=1)}); host.addEventListener('pointercancel',()=>T.forEach(t=>t.ts=1));
 // 심볼: 누르면 빛이 한 번 빠르게 지나감, 마우스는 기울기 따라감(A와 같은 규칙)
 const sbn=document.getElementById('symbtn'), sbx=sbn.querySelector('.symbox'), s3=sbx.querySelector('.sym');
-// ── 장면 공용 광원(12.06 실험): 심볼과 상자가 한 공간에 있고, 광원 하나가 왼쪽 위에서 오른쪽 아래로 지나간다.
+// ── 장면 공용 광원(12.06 실험, 같은 날 마우스 보강): 심볼과 상자가 한 공간에 있고, 광원 하나가 왼쪽 위에서 오른쪽 아래로 지나간다.
 //    지나가는 4.8초 + 쉬는 3.4초. 각 물체는 광원과의 거리로 밝기, 방향으로 밝은 테두리 쪽이 정해진다(따로 도는 빛 없음).
 const PASS=4800, REST=3400, CYC=PASS+REST; let lt0=performance.now()-PASS*.15;
 const SB={x:22,y:44,w:172,h:229};   // 심볼 상자(390 기준 배치와 같음)
 const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-function light(now){ const u=((now-lt0)%CYC)/PASS; if(u>1) return null; const e=ease(u); return {x:-90+e*560, y:-10+e*360}; }
+function autoL(now){ const u=((now-lt0)%CYC)/PASS; if(u>1) return null; const e=ease(u); return {x:-90+e*560, y:-10+e*360}; }
+// 12.06 사용자 보강: 마우스를 대면 광원이 '연장선' 위로 옮겨 간다 — 장면 중심에서 포인터 쪽으로 1.8배 더 나간 곳.
+//   포인터 자리에 바로 오지 않고, 부드럽게 따라간다. 마우스가 떠나면 자동으로 지나가는 흐름에 다시 합류.
+const LC={x:195,y:170}, EXT=1.8, LS={x:-90,y:-10,p:0}; let ptr=null;
+host.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM.matches) return; const r=host.getBoundingClientRect(); ptr={x:e.clientX-r.left,y:e.clientY-r.top}; });
+host.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') ptr=null; });
 function shade(L){
-  if(!L){ s3.style.setProperty('--si',0); T.forEach(t=>t.el.style.setProperty('--li',0)); return; }
-  const sx=L.x-SB.x, sy=L.y-SB.y, sd=Math.hypot(L.x-(SB.x+SB.w/2), L.y-(SB.y+SB.h/2));
-  s3.style.setProperty('--sx',sx.toFixed(1)+'px'); s3.style.setProperty('--sy',sy.toFixed(1)+'px'); s3.style.setProperty('--si',Math.exp(-(sd*sd)/(2*150*150)).toFixed(3));
-  for(const t of T){ const cx=t.x+t.px, cy=t.y+t.py, dx=L.x-cx, dy=L.y-cy, d=Math.hypot(dx,dy), li=Math.exp(-(d*d)/(2*120*120));
+  const p=L.p, sx=L.x-SB.x, sy=L.y-SB.y, sd=Math.hypot(L.x-(SB.x+SB.w/2), L.y-(SB.y+SB.h/2));
+  s3.style.setProperty('--sx',sx.toFixed(1)+'px'); s3.style.setProperty('--sy',sy.toFixed(1)+'px'); s3.style.setProperty('--si',(Math.exp(-(sd*sd)/(2*150*150))*p).toFixed(3));
+  for(const t of T){ const cx=t.x+t.px, cy=t.y+t.py, dx=L.x-cx, dy=L.y-cy, d=Math.hypot(dx,dy), li=Math.exp(-(d*d)/(2*120*120))*p;
     t.el.style.setProperty('--la',(Math.atan2(dy,dx)*180/Math.PI+90).toFixed(1)+'deg'); t.el.style.setProperty('--li',li.toFixed(3));
     t.el.style.setProperty('--fx',(50+Math.max(-1,Math.min(1,dx/t.s))*50).toFixed(0)+'%'); t.el.style.setProperty('--fy',(50+Math.max(-1,Math.min(1,dy/t.s))*50).toFixed(0)+'%'); } }
+function lightStep(now,dt){
+  let tx=LS.x, ty=LS.y, tp=0;
+  if(ptr){ tx=LC.x+(ptr.x-LC.x)*EXT; ty=LC.y+(ptr.y-LC.y)*EXT; tp=1; }
+  else { const a=autoL(now); if(a){ tx=a.x; ty=a.y; tp=1; } }
+  if(LS.p<.02 && tp>0){ LS.x=tx; LS.y=ty; }   // 꺼져 있다 켜질 때는 그 자리에서 시작(빛이 거꾸로 쓸고 가지 않게)
+  const k=1-Math.exp(-dt*(ptr?4.5:10)); LS.x+=(tx-LS.x)*k; LS.y+=(ty-LS.y)*k; LS.p+=(tp-LS.p)*(1-Math.exp(-dt*3));
+  shade(LS); }
 // 심볼을 누르면 광원이 처음부터 다시 지나간다(빛 쓰는 방식은 하나로)
-sbn.addEventListener('click',()=>{ lt0=performance.now(); });
+sbn.addEventListener('click',()=>{ lt0=performance.now(); LS.p=0; });
 sbn.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM.matches) return; const r=sbn.getBoundingClientRect(), u=(e.clientX-r.left)/r.width-.5, v=(e.clientY-r.top)/r.height-.5;
   sbx.style.setProperty('--ry',u*30+'deg'); sbx.style.setProperty('--rx',-v*20+'deg'); });
 sbn.addEventListener('pointerleave',()=>{ sbx.style.removeProperty('--ry'); sbx.style.removeProperty('--rx'); });
@@ -162,10 +173,10 @@ function step(now){
     const dx=Math.sin(now*t.w1+t.ph)*6, dy=Math.cos(now*t.w2+t.ph*1.3)*5;
     t.el.style.transform=`translate(${(dx+t.px).toFixed(2)}px,${(dy+t.py).toFixed(2)}px) scale(${t.sc.toFixed(3)})`;
   }
-  shade(light(now));
+  lightStep(now,dt);
   raf=requestAnimationFrame(step);
 }
-const run=()=>{ cancelAnimationFrame(raf); if(vis && !document.hidden && !RM.matches){ last=performance.now(); raf=requestAnimationFrame(step);} else { T.forEach(t=>t.el.style.transform=''); shade(RM.matches?{x:40,y:20}:null); } };
+const run=()=>{ cancelAnimationFrame(raf); if(vis && !document.hidden && !RM.matches){ last=performance.now(); raf=requestAnimationFrame(step);} else { T.forEach(t=>t.el.style.transform=''); shade(RM.matches?{x:40,y:20,p:1}:{x:LS.x,y:LS.y,p:0}); } };
 new IntersectionObserver(([e])=>{vis=e.isIntersecting; run();}).observe(host);
 document.addEventListener('visibilitychange',run); RM.addEventListener?.('change',run);
 }},
