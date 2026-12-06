@@ -121,6 +121,9 @@ body{background:#080e0d;position:relative;isolation:isolate}
 .pop .no{position:absolute;left:0;top:0;z-index:2;min-width:32px;height:32px;padding:0 6px;display:grid;place-items:center;border-radius:12px 0 10px 0;background:rgba(2,5,3,.86);color:var(--t-strong);font:800 .95rem/1 var(--mono)}
 .pop li:nth-child(-n+3) .no{background:var(--lime);color:#08150a}
 .pop ol{list-style:none;margin:0;padding:0}
+
+.pop li{transition:transform .28s var(--ease)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.pop li:hover{transform:scale(1.04);position:relative;z-index:2}}
 @media (min-width:761px){.pop li{display:flex}.pop li a{flex:1;grid-template-rows:auto 1fr}.pop li a>span:last-child{display:flex;flex-direction:column}.pop .ttl{min-height:2.84em}}
 @media (max-width:760px){.pop ol{grid-template-columns:minmax(0,1fr);gap:0}.pop li a{grid-template-columns:auto 112px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}.pop .no{position:static;background:none!important;color:var(--lime)!important;min-width:1.4em;padding:0;font-size:1.1rem}.pop li:nth-child(n+4) .no{color:var(--t-muted)!important}.pop .ttl{font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pop .sec-h h2{font-size:1.55rem}}
 
@@ -348,13 +351,9 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 @media (max-width:760px){.proto{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.proto::-webkit-scrollbar{display:none}}
 
 
-.svc-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px}
-.svc-ctl button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(155,227,86,.3);color:var(--t-strong);cursor:pointer;transition:border-color .2s,opacity .2s}
-.svc-ctl button:hover{border-color:rgba(155,227,86,.65)}
-.svc-ctl button:disabled{opacity:.3;cursor:default}
-.svc-ctl button svg{width:18px;height:18px}
-.svc-ctl .sp svg{transform:scaleX(-1)}
-.svc-ctl .cnt{min-width:4.5em;text-align:center;font-size:.86rem;color:var(--t-muted)}
+
+@media (hover:hover) and (pointer:fine){.brp-alt .svc,.brp-alt .grid.gl{cursor:grab}}
+.svc.drag,.grid.gl.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
 .svc{list-style:none;margin:0;padding:2px 0 10px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .svc::-webkit-scrollbar{display:none}
 .svc>li{flex:0 0 calc((100% - 20px) / 2.14);scroll-snap-align:start;min-width:0;display:flex}
@@ -401,7 +400,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
   .sc{padding:18px 16px 16px;border-radius:18px}
   .sc::before{left:16px;right:16px}
   .sc h3{font-size:1.14rem}
-  .svc-ctl{margin-bottom:14px}
+
 }
 
 
@@ -684,7 +683,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 <nav class="proto" aria-label="시안 선택" id="proto"></nav>
 <script src="data.js"></script>
 <script src="front-data.js"></script>
-<script src="pop-data.js"></script>
+<script src="pop-data.js?v=1206t10"></script>
 <script src="svc-cards/price-data.js"></script>
 <script src="mhero.js?v=1206b"></script>
 <script>
@@ -835,8 +834,7 @@ const svcCard = (x,i) => `<li><article class="sc ${x.c}" aria-roledescription="s
   <p class="ds">${x.ds}</p>
   <ul class="ch">${x.ch.map(c=>`<li>${c}</li>`).join('')}</ul>
   <a class="go" href="${x.go[1]}"${x.go[2]||!x.go[1].startsWith(SITE)?' target="_blank" rel="noopener"':''}>${x.go[0]} ${I.arrow}</a></article></li>`;
-const svcBody = () => `<div class="svc-ctl"><button type="button" class="sp" data-sv="-1" aria-label="${T('이전','Previous')}">${I.arrow}</button><span class="cnt mono" id="svc-n">1 / ${SVC.length}</span><button type="button" data-sv="1" aria-label="${T('다음','Next')}">${I.arrow}</button></div>
-  <ul class="svc" id="svc" aria-roledescription="carousel">${SVC.map(svcCard).join('')}</ul>`;
+const svcBody = () => `<ul class="svc" id="svc" aria-roledescription="carousel">${SVC.map(svcCard).join('')}</ul>`;
 const card = ([img,t,en,h,tag,ic,icc]) => { const ext=/^https?:/.test(h)&&!h.startsWith(SITE);
   return `<li><a class="card" href="${h}"${ext?' target="_blank" rel="noopener"':''}><span class="pic"><img src="${img}" alt="" loading="lazy">${tag?`<span class="tag">${tag}</span>`:''}</span><span class="lab"><span class="ic ${icc}"><img src="${ic}" alt=""></span><span><b>${t}</b><small>${en}</small></span></span></a></li>`; };
 
@@ -1150,21 +1148,24 @@ document.getElementById('main').innerHTML = `<h1 class="sr">아누비스 가이�
 
 
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-function initSvc(){ const ul=document.getElementById('svc'); if(!ul) return;
-  const lis=[...ul.children], n=document.getElementById('svc-n'), [pv,nx]=document.querySelectorAll('.svc-ctl button');
-  const idx=()=>{ const x=ul.scrollLeft, w=lis[1]?lis[1].offsetLeft-lis[0].offsetLeft:1; return Math.round(x/w); };
-  const upd=()=>{ const i=idx(), last=ul.scrollLeft+ul.clientWidth>=ul.scrollWidth-4; n.textContent=`${last?lis.length:Math.min(i+1,lis.length)} / ${lis.length}`; pv.disabled=i<=0; nx.disabled=last; };
-  ul.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); upd();
-  document.querySelector('.svc-ctl').onclick=e=>{ const b=e.target.closest('[data-sv]'); if(!b) return; const i=Math.max(0,Math.min(lis.length-1,idx()+(+b.dataset.sv))); ul.scrollTo({left:lis[i].offsetLeft-lis[0].offsetLeft,behavior:RM?'auto':'smooth'}); };
+
+function dragRow(el){ if(!el||el.dataset.drag) return; el.dataset.drag='1'; let sx=0,sl=0,moved=false,id=null;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; id=e.pointerId; sx=e.clientX; sl=el.scrollLeft; moved=false; });
+  el.addEventListener('pointermove',e=>{ if(e.pointerId!==id) return; const dx=e.clientX-sx;
+    if(!moved&&Math.abs(dx)>5){ moved=true; el.setPointerCapture(id); el.classList.add('drag'); } if(moved) el.scrollLeft=sl-dx; });
+  const end=e=>{ if(e.pointerId!==id) return; id=null; if(moved) el.classList.remove('drag'); };
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+  el.addEventListener('dragstart',e=>e.preventDefault()); }
+function initSvc(){ dragRow(document.getElementById('gl')); const ul=document.getElementById('svc'); if(!ul) return; dragRow(ul);
   const io=new IntersectionObserver(es=>es.forEach(e=>{ const sc=e.target.firstElementChild; const v=sc.querySelector('video');
     if(e.isIntersecting){ sc.classList.add('in'); if(v&&!RM) v.play().catch(()=>{}); } else if(v) v.pause(); }),{threshold:.25});
-  lis.forEach(li=>io.observe(li));
+  [...ul.children].forEach(li=>io.observe(li));
 }
 function fitAlt(){ const a=document.querySelector('.brp-alt'); if(!a) return; const row=a.querySelector('.svc,.grid.gl'); if(!row||!row.firstElementChild) return;
   row.style.removeProperty('--fb'); const cs=getComputedStyle(row), gap=parseFloat(cs.columnGap)||0, inner=row.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   const w0=row.firstElementChild.getBoundingClientRect().width; if(!w0||!inner) return; let n=(inner+gap)/(w0+gap); const n0=n;
-  for(let i=0;i<14&&a.scrollHeight>a.clientHeight+1&&n<n0*2.2;i++){ n*=1.08; row.style.setProperty('--fb',((inner-gap*(n-1))/n).toFixed(1)+'px'); }
-  if(row.id==='svc') row.dispatchEvent(new Event('scroll')); }
+  for(let i=0;i<14&&a.scrollHeight>a.clientHeight+1&&n<n0*2.2;i++){ n*=1.08; row.style.setProperty('--fb',((inner-gap*(n-1))/n).toFixed(1)+'px'); }  }
 new ResizeObserver(()=>fitAlt()).observe(document.getElementById('brw'));
 initSvc(); initStage(); fitAlt();
 document.addEventListener('click', e => {
