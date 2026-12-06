@@ -4,7 +4,7 @@
 const APPS_RAW = [
   {k:'awake',  n:'Awake',            src:'sym/awake.webp',         url:'https://anubis.origindefi.io',                       d:'LGNS를 가진 사람이 평소에 여는 화면'},
   {k:'chain',  n:'Anubis Chain',     src:'sym/anubis-chain.png',   url:'https://anubischain.ai/',                            d:'영지식증명과 선택적 정보공개'},
-  {k:'astra',  n:'AstraCore Wallet', src:'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/87/6c/ed876cc3-4bbe-ce3d-72a3-705b7779790e/Placeholder.mill/400x400Icon.ApSiOS01-75.webp', c:'full', url:'https://api.astracorewallet.app/website/download', d:'열쇠를 내 기기에 두는 모바일 지갑'},
+  {k:'astra',  n:'AstraCore Wallet', src:'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/87/6c/ed876cc3-4bbe-ce3d-72a3-705b7779790e/Placeholder.mill/400x400Icon.ApSiOS01-75.webp', c:'full', url:'https://api.astracorewallet.app/website/', d:'열쇠를 내 기기에 두는 모바일 지갑'},
   {k:'rocket', n:'RocketSwap',       src:'sym/rocketswap.webp',    url:'https://rocketswap.org/',                            d:'아누비스 체인 안에서 토큰을 바꾸는 곳'},
   {k:'thumb',  n:'Thumb.meme',       src:'sym/thumb.png', c:'th',  url:'', d:''},
   {k:'helix',  n:'HELIX Protocol',   src:'sym/helix.png',          url:'https://awakehelix.io', d:''},
