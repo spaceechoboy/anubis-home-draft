@@ -674,8 +674,50 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 @media (prefers-reduced-motion:reduce){.nw-c{transition:none}.nw-c:hover,.nw-top:hover{transform:none}}
 @media (max-width:359px){.marks .row{gap:10px 4px;padding:0 10px 6px}.marks b{font-size:.8rem}.marks a>span:last-child,.marks a>span:last-child>span{font-size:.56rem}}
 </style>
+<style>
+
+.awk-splash{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  --logo:200px;--lift:34px;--glow-a:.75;--line-thick:2px;--line-reach:1.1;--t-logo:0ms;--dur-logo:300ms;--dur-fold:200ms;--t-line:140ms;--dur-line:180ms;--t-open:300ms;--dur-open:400ms;
+  --sp-out:cubic-bezier(0,0,.2,1);--sp-in:cubic-bezier(.4,0,1,1)}
+.awk-splash--out{pointer-events:none}
+.awk-splash-lid{position:absolute;left:0;right:0;background:#050a07}
+.awk-splash-lid--top{top:0;height:calc(50% - var(--lift) + 1px)}
+.awk-splash-lid--bot{top:calc(50% - var(--lift) - 1px);bottom:0}
+.awk-splash--out .awk-splash-lid--top{animation:awk-splash-lid-up var(--dur-open) cubic-bezier(.65,0,.35,1) var(--t-open) both}
+.awk-splash--out .awk-splash-lid--bot{animation:awk-splash-lid-down var(--dur-open) cubic-bezier(.65,0,.35,1) var(--t-open) both}
+@keyframes awk-splash-lid-up{to{transform:translateY(-101%)}}
+@keyframes awk-splash-lid-down{to{transform:translateY(101%)}}
+.awk-splash-glow{position:absolute;left:50%;top:calc(50% - var(--lift));width:calc(var(--logo) * 2);height:calc(var(--logo) * 2);margin:calc(var(--logo) * -1) 0 0 calc(var(--logo) * -1);pointer-events:none;opacity:0;animation:awk-splash-glow-in var(--dur-logo) var(--sp-out) var(--t-logo) both}
+@keyframes awk-splash-glow-in{from{opacity:0}to{opacity:var(--glow-a)}}
+.awk-splash--out .awk-splash-glow{animation:awk-splash-glow-out var(--dur-fold) var(--sp-in) 0ms both}
+@keyframes awk-splash-glow-out{from{opacity:var(--glow-a)}to{opacity:0}}
+.awk-splash-logo{position:absolute;left:50%;top:calc(50% - var(--lift));width:var(--logo);height:var(--logo);margin:calc(var(--logo) / -2) 0 0 calc(var(--logo) / -2);object-fit:contain;opacity:0;animation:awk-splash-logo-in var(--dur-logo) var(--sp-out) var(--t-logo) both}
+@keyframes awk-splash-logo-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.awk-splash--out .awk-splash-logo{animation:awk-splash-fold var(--dur-fold) cubic-bezier(.65,0,.35,1) 0ms both}
+@keyframes awk-splash-fold{0%{opacity:1;transform:scale(1,1)}70%{opacity:1}100%{opacity:0;transform:scale(1.15,.012)}}
+.awk-splash-line{position:absolute;left:50%;top:calc(50% - var(--lift));width:calc(100vw * var(--line-reach));height:var(--line-thick);margin:calc(var(--line-thick) / -2) 0 0 calc(100vw * var(--line-reach) / -2);border-radius:var(--line-thick);background:#e9fad6;
+  box-shadow:0 0 10px 2px rgba(155,227,86,.9),0 0 30px 6px rgba(155,227,86,.45);pointer-events:none;opacity:0;transform:scaleX(0)}
+.awk-splash--out .awk-splash-line{animation:awk-splash-line-run var(--dur-line) var(--sp-out) var(--t-line) both,awk-splash-fade-out var(--dur-open) var(--sp-in) var(--t-open) forwards}
+@keyframes awk-splash-line-run{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes awk-splash-fade-out{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.awk-splash-logo{animation:none;opacity:1;transform:none}.awk-splash-glow{animation:none;opacity:var(--glow-a)}.awk-splash-line{display:none}.awk-splash--out{visibility:hidden}}
+</style>
 </head>
 <body>
+<script>
+
+(()=>{ const K='awake.splash.v1'; let seen=false; try{ seen=sessionStorage.getItem(K)==='1'; }catch(e){}
+  if(seen) return; try{ sessionStorage.setItem(K,'1'); }catch(e){}
+  const RMs=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const el=document.createElement('div'); el.className='awk-splash'; el.setAttribute('aria-hidden','true');
+  el.innerHTML='<div class="awk-splash-lid awk-splash-lid--top"></div><div class="awk-splash-lid awk-splash-lid--bot"></div><img class="awk-splash-glow" src="splash/logo-glow.webp" alt="" width="384" height="384" decoding="async"><img class="awk-splash-logo" src="splash/logo.webp" alt="" width="256" height="256" decoding="async"><div class="awk-splash-line"></div>';
+  document.body.appendChild(el);
+  let out=false; const go=()=>{ if(out) return; out=true; el.classList.add('awk-splash--out'); removeEventListener('keydown',key); setTimeout(()=>el.remove(),(RMs?0:700)+40); };
+  const key=e=>{ if(['Escape','Enter',' ','Spacebar'].includes(e.key)) go(); };
+  el.addEventListener('pointerdown',go); addEventListener('keydown',key);
+  setTimeout(go,RMs?500:600);
+})();
+</script>
 <header class="hd"><div class="wrap">
   <a class="brand" href="https://anubisguide.com/#/Home"><img src="https://anubisguide.com/assets/splash/logo.webp" alt=""><b>아누비스 가이드</b><i aria-hidden="true"></i></a>
   <nav class="tabs" aria-label="주 메뉴"><a href="#" aria-current="page">홈</a><a href="https://anubisguide.com/#/prices">시세</a><a href="https://anubisguide.com/#/%EC%9E%90%EB%A3%8C%EC%8B%A4">자료실</a><a href="https://anubisguide.com/#/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0">커뮤니티</a><a href="https://anubisguide.com/#/My-Page">내 정보</a></nav>
