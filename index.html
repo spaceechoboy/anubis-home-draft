@@ -244,6 +244,8 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 .sf .intro.tri i{width:4px;height:4px;border-radius:50%;background:#9BE356;opacity:.7}
 @media (max-width:1240px){.sf-top{grid-template-columns:repeat(3,minmax(0,1fr))}.sf-top>:first-child{grid-column:1/-1}}
 @media (max-width:760px){.sf{margin-top:40px;padding-top:32px}.sf-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}}
+
+@media (max-width:760px){.sf-m{display:none}.sf-top{grid-template-columns:minmax(0,1fr);gap:22px}.sf h3{margin-bottom:10px}.sf-bot{margin-top:24px}}
 .foot{margin-top:0;border-top:0;padding-top:14px}
 @media (max-width:900px){.grid,.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -570,8 +572,6 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 .nw-top .pl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-size:.9rem}
 .nw-top .pl svg{width:16px;height:16px}
 .nw-top b{display:-webkit-box;font-size:1.06rem;line-height:1.4;color:var(--t-strong)}
-.nw-vid ol li a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:11px;align-items:center;padding:9px 0}
-.nw-vid .cov{border-radius:8px}
 .nw-map{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;text-align:left}
 .nw-map a{display:block;height:100%;padding:11px 12px;border-radius:12px;background:var(--glass);box-shadow:var(--rim);border-top:2px solid var(--nc,#9BE356)}
 .nw-map li.cy{--nc:#5fe0c8}.nw-map li.am{--nc:#e0b544}.nw-map li.pu{--nc:#b9a3f0}
@@ -580,7 +580,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 .nw-map a:hover{background:var(--glass-hi)}
 
 @media (max-width:760px){.nw{grid-template-columns:minmax(0,1fr);gap:12px}.nw-c{padding:15px 14px 8px}.nw-top{padding:14px;grid-template-columns:minmax(0,1fr)}.nw-top .ft+.ft{padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}.nw-top .ft{grid-template-columns:minmax(0,1fr);gap:10px}.nw-top b{font-size:1rem}
-  .nw-vid ol li a{grid-template-columns:104px minmax(0,1fr)}.nw-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .nw-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
 @property --nwa{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -622,8 +622,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
   .nw{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px}
   .nw-c{padding:14px 13px 8px}.nw-top{padding:14px}
   .nw .ttl{font-size:.8rem}.nw-top b{font-size:.94rem}
-  .nw-vid ol li a{grid-template-columns:minmax(0,1fr);gap:6px}
-  .nw-news li:nth-child(n+6),.nw-vid li:nth-child(n+4){display:none}
+  .nw-news li:nth-child(n+6),.nw-vid li:nth-child(n+6){display:none}
 }
 
 @media (max-width:760px){.nw-top{order:-1;margin-top:0}.nw-news li:nth-child(n+4),.nw-vid li:nth-child(n+4){display:none}}
@@ -1166,7 +1165,7 @@ const nwBody = () => {
   
   const news = [...F.news.map(x=>({...x,kind:'소식'})), ...F.notices.slice(1).map(x=>({...x,kind:'공지'}))].sort((x,y)=>y.id-x.id).slice(0,6);
   const vm = new Map(); [...F.meetings.slice(1), {...D.lead, d:'12.04'}, ...D.videos.map(x=>({...x,kind:'영상'}))].forEach(v=>{ if(v.id!==fV.id) vm.set(v.id,{...vm.get(v.id),...v}); });
-  const vids = [...vm.values()].sort((x,y)=>y.id-x.id).slice(0,5);
+  const vids = [...vm.values()].sort((x,y)=>y.id-x.id).slice(0,6); 
   const tl = t => TT(t)!==t?` title="${esc(t)}"`:'';
   return `<div class="nw">
   <div class="nw-c nw-news"><div class="nw-h"><h3>${T('최근 소식','News')}</h3><a href="${href('커뮤니티')}">${T('커뮤니티','Community')} ${I.arrow}</a></div>
@@ -1175,8 +1174,8 @@ const nwBody = () => {
     <a class="ft" href="${post(NOTICE,fN.id)}">${cover(fN.p)}</div><span class="vt"><span class="tg on">${T('최근 소식','Latest news')}</span><b class="clamp2">${esc(TT(fN.t))}</b><span class="mt mono">${fN.d}${fN.time?' '+fN.time:''} · ${T('조회','views')} ${fN.views}</span></span></a>
     <a class="ft" href="${post(MEET,fV.id)}">${cover(fV.p)}<span class="du mono">${fV.dur}</span><span class="pl" aria-hidden="true">${I.play||'▶'}</span></div><span class="vt"><span class="tg on">${T('최근 영상','Latest video')}</span><b class="clamp2">${esc(TT(fV.t))}</b><span class="mt mono">${fV.d} · ${fV.sum?esc(fV.sum):fV.kind}</span></span></a>
   </div>
-  <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상','Videos')}</h3><a href="${href('자료실')}">${T('자료실','Library')} ${I.arrow}</a></div>
-    <ol>${vids.map(v=>`<li><a href="${post(MEET,v.id)}"${tl(v.t)}>${v.p?cover(v.p):'<div class="cov">'}<span class="du mono">${v.dur}</span></div><span><span class="ttl clamp2">${esc(TT(v.t))}</span><span class="mt mono">${v.kind||'영상'} · ${v.d}</span></span></a></li>`).join('')}</ol></div>
+  <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상·오디오','Video · Audio')}</h3><a href="${href('자료실')}">${T('자료실','Library')} ${I.arrow}</a></div>
+    <ol>${vids.map(v=>`<li><a href="${post(MEET,v.id)}"${tl(v.t)}><span class="ttl clamp2">${esc(TT(v.t))}</span><span class="mt mono">${v.kind||'영상'} · ${v.d}</span></a></li>`).join('')}</ol></div>
   </div>`; };
 const BR = {now:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),'' ,null,null],
             stage:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T('서비스마다 그 서비스가 보여 주는 것을 그린다 · 6편','Each service drawn as what it shows'),null,null],
@@ -1250,7 +1249,7 @@ const XA = [['아누비스 가이드','Anubis_Guide']];
 document.getElementById('sf').innerHTML = `<div class="lw"><div class="sf-top">
   <div><a class="brand" href="${SITE}Home"><img src="https://anubisguide.com/assets/splash/logo.webp" alt=""><b>아누비스 가이드</b></a>
     <p class="intro tri">NEWS<i></i>GUIDES<i></i>INSIGHTS</p></div>
-  ${SM.map(([h,l])=>`<nav aria-label="${h}"><h3>${h}</h3><ul>${l.map(([t,r])=>L(t,href(r))).join('')}</ul></nav>`).join('')}
+  ${SM.map(([h,l])=>`<nav class="sf-m" aria-label="${h}"><h3>${h}</h3><ul>${l.map(([t,r])=>L(t,href(r))).join('')}</ul></nav>`).join('')}
   <nav aria-label="공식 채널"><h3>공식 채널</h3><ul>${XA.map(([t,h])=>L(`<span class="x">X</span>${t}`,'https://x.com/'+h,1)).join('')}</ul></nav>
 </div><div class="sf-bot"><span>© 2026 아누비스 가이드</span></div></div>`;
 document.getElementById('foot').textContent = `Claude 별도 시안 · libraries.dev 홈 구조를 아누비스 가이드 재료로 옮김 — 바탕색·카드 투명도는 「내 정보」 탭 실측(로컬 앱 12.06, 별 하늘은 뺌), 시세 ${D.asOf}, 게시글·조회 수는 운영 공개 게시판 12.06 읽기, 생태계 앱 아이콘은 정본 심볼, 아누비스 체인 장면은 anubischain.ai 12.06 촬영.`;
