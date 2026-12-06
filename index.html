@@ -1103,13 +1103,13 @@ const nwBody = () => {
   <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상','Videos')}</h3><a href="${href(MEET)}">${T('글로벌 회의','Meetings')} ${I.arrow}</a></div>
     <ol>${vids.map(v=>`<li><a href="${post(MEET,v.id)}"${tl(v.t)}>${v.p?cover(v.p):'<div class="cov">'}<span class="du mono">${v.dur}</span></div><span><span class="ttl clamp2">${esc(TT(v.t))}</span><span class="mt mono">${v.kind||'영상'} · ${v.d}</span></span></a></li>`).join('')}</ol></div>
   </div>`; };
-const BR = {now:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T(`최근 소식 · 최근 영상 — 게시글 12.06 읽기`,'Latest posts, videos and an overview'),null,null],
+const BR = {now:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),'' ,null,null],
             stage:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T('서비스마다 그 서비스가 보여 주는 것을 그린다 · 6편','Each service drawn as what it shows'),null,null],
             svc:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),T('서비스 6묶음 · 옆으로 넘겨 보기','6 service groups · swipe through'),null,null],
             guide:['아누비스 가이드 둘러보기','지금 앱의 각 화면과 바뀔 홈 시안',GUIDE,['앱 열기',SITE+'Home']]};
 const brMode = BR[qv.get('g')] ? qv.get('g') : 'now';
 const brBody = k => { const [h,sub,list,more]=BR[k];
-  return `<h2 id="ch-h">${h}</h2><p class="sub">${sub}</p>
+  return `<h2 id="ch-h">${h}</h2>${sub?`<p class="sub">${sub}</p>`:''}
   <div class="flt" role="group" aria-label="둘러볼 것">${Object.entries({now:T('소식·영상·개요','Latest & overview'),svc:T('서비스 카드','Service cards'),guide:T('가이드 화면','Guide screens')}).map(([kk,n])=>`<button type="button" data-br="${kk}" aria-pressed="${kk===k}">${n}</button>`).join('')}</div>
   ${k==='now'?nwBody():k==='stage'?stageBody():k==='svc'?svcBody():`<ul class="grid">${list.map(card).join('')}</ul>
   ${more?`<div class="more"><a href="${more[1]}"${more[1].startsWith(SITE)?'':' target="_blank" rel="noopener"'}>${more[0]} ${I.arrow}</a></div>`:''}`}`; };
