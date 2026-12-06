@@ -256,9 +256,13 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
   .hero .fl.a{left:5%;top:6%;bottom:auto;right:auto}.hero .fl.b{left:39%;top:2%;bottom:auto;right:auto}.hero .fl.c{right:5%;top:9%;left:auto;bottom:auto}.hero .fl.d{left:12%;top:28%;bottom:auto;right:auto}.hero .fl.f{left:42%;top:23%;right:auto;bottom:auto}.hero .fl.e{right:14%;top:31%;left:auto;bottom:auto}
   .marks{text-align:left;padding-top:20px}
   .marks small{padding:0 14px;margin-bottom:14px}
-  .marks .row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:30px;padding:0 14px 6px}
-  .marks .row::-webkit-scrollbar{display:none}
-  .marks a{flex:none;justify-items:start}
+  
+  .marks .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;padding:0 14px 6px}
+  .marks a{min-width:0;justify-items:start}
+  .marks .sy{width:28px;height:28px;margin-bottom:2px}
+  .marks b{font-size:.92rem}
+  .marks a>span:last-child{display:grid;gap:4px;font-size:.64rem}
+  .marks a>span:last-child>span{font-size:.62rem}
   .sec{padding-top:56px}.sec>h2,.brw h2{font-size:1.45rem}
   .three{gap:12px}
   .three a{min-height:0;gap:22px;padding:18px;border-radius:20px}
@@ -618,6 +622,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 
 
 .nw-top{background:linear-gradient(160deg,#0d1a12,#070d09 70%)}
+@media (max-width:359px){.marks .row{gap:10px 4px;padding:0 10px 6px}.marks b{font-size:.8rem}.marks a>span:last-child,.marks a>span:last-child>span{font-size:.56rem}}
 </style>
 </head>
 <body>
