@@ -1191,7 +1191,7 @@ document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.ch
 })();
 if(mhk!=='x') window.MHERO?.(mhk);
 
-if(mhk==='h3'){ const go=()=>{ const sc=document.createElement('script'); sc.src='metal.js'; sc.onload=()=>{ const M=window.METALFX; if(!M||!M.supported()) return;
+if(mhk==='h3'){ const go=()=>{ const sc=document.createElement('script'); sc.src='metal.js?v=2';  sc.onload=()=>{ const M=window.METALFX; if(!M||!M.supported()) return;
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('#mh .tile').forEach(t=>{ t.classList.add('mfx-on'); M.mount(t,{r:parseFloat(getComputedStyle(t).borderRadius)||17, paused:still}); }); };
   document.head.appendChild(sc); };
