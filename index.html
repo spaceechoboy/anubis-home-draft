@@ -642,6 +642,10 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 }
 @media (prefers-reduced-motion:reduce){.nw-c{transition:none}.nw-c:hover,.nw-top:hover{transform:none}}
 @media (max-width:359px){.marks .row{gap:10px 4px;padding:0 10px 6px}.marks b{font-size:.8rem}.marks a>span:last-child,.marks a>span:last-child>span{font-size:.56rem}}
+
+#mh .tile.mfx-on{background:#0c1110;border-color:transparent}
+#mh .tile .mfx{position:absolute;inset:-2px;pointer-events:none;z-index:1;border-radius:inherit}
+#mh .tile.mfx-on .ic{position:relative;z-index:4} 
 </style>
 </head>
 <body>
@@ -1089,18 +1093,19 @@ const nwBody = () => {
   
   const fN = F.notices[0], fV = F.meetings[0];
   
+  
   const news = [...F.news.map(x=>({...x,kind:'소식'})), ...F.notices.slice(1).map(x=>({...x,kind:'공지'}))].sort((x,y)=>y.id-x.id).slice(0,6);
   const vm = new Map(); [...F.meetings.slice(1), {...D.lead, d:'12.04'}, ...D.videos.map(x=>({...x,kind:'영상'}))].forEach(v=>{ if(v.id!==fV.id) vm.set(v.id,{...vm.get(v.id),...v}); });
   const vids = [...vm.values()].sort((x,y)=>y.id-x.id).slice(0,5);
   const tl = t => TT(t)!==t?` title="${esc(t)}"`:'';
   return `<div class="nw">
-  <div class="nw-c nw-news"><div class="nw-h"><h3>${T('최근 소식','News')}</h3><a href="${href(NOTICE)}">${T('전체','All')} ${I.arrow}</a></div>
+  <div class="nw-c nw-news"><div class="nw-h"><h3>${T('최근 소식','News')}</h3><a href="${href('커뮤니티')}">${T('커뮤니티','Community')} ${I.arrow}</a></div>
     <ol>${news.map(n=>`<li><a href="${post(NOTICE,n.id)}"${tl(n.t)}><span class="ttl clamp2">${esc(TT(n.t))}</span><span class="mt mono">${n.kind} · ${n.d}</span></a></li>`).join('')}</ol></div>
   <div class="nw-c nw-top" aria-label="${T('가장 최근 글','Latest')}"><span class="nwg" aria-hidden="true"><i></i></span>
     <a class="ft" href="${post(NOTICE,fN.id)}">${cover(fN.p)}</div><span class="vt"><span class="tg on">${T('최근 소식','Latest news')}</span><b class="clamp2">${esc(TT(fN.t))}</b><span class="mt mono">${fN.d}${fN.time?' '+fN.time:''} · ${T('조회','views')} ${fN.views}</span></span></a>
     <a class="ft" href="${post(MEET,fV.id)}">${cover(fV.p)}<span class="du mono">${fV.dur}</span><span class="pl" aria-hidden="true">${I.play||'▶'}</span></div><span class="vt"><span class="tg on">${T('최근 영상','Latest video')}</span><b class="clamp2">${esc(TT(fV.t))}</b><span class="mt mono">${fV.d} · ${fV.sum?esc(fV.sum):fV.kind}</span></span></a>
   </div>
-  <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상','Videos')}</h3><a href="${href(MEET)}">${T('글로벌 회의','Meetings')} ${I.arrow}</a></div>
+  <div class="nw-c nw-vid"><div class="nw-h"><h3>${T('영상','Videos')}</h3><a href="${href('자료실')}">${T('자료실','Library')} ${I.arrow}</a></div>
     <ol>${vids.map(v=>`<li><a href="${post(MEET,v.id)}"${tl(v.t)}>${v.p?cover(v.p):'<div class="cov">'}<span class="du mono">${v.dur}</span></div><span><span class="ttl clamp2">${esc(TT(v.t))}</span><span class="mt mono">${v.kind||'영상'} · ${v.d}</span></span></a></li>`).join('')}</ol></div>
   </div>`; };
 const BR = {now:[T('아누비스 가이드로 할 수 있는 일','What you can do with Anubis Guide'),'' ,null,null],
@@ -1185,6 +1190,12 @@ document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.ch
   addEventListener('scroll',glow,{passive:true}); addEventListener('resize',()=>{ place(); glow(); });
 })();
 if(mhk!=='x') window.MHERO?.(mhk);
+
+if(mhk==='h3'){ const go=()=>{ const sc=document.createElement('script'); sc.src='metal.js'; sc.onload=()=>{ const M=window.METALFX; if(!M||!M.supported()) return;
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('#mh .tile').forEach(t=>{ t.classList.add('mfx-on'); M.mount(t,{r:parseFloat(getComputedStyle(t).borderRadius)||17, paused:still}); }); };
+  document.head.appendChild(sc); };
+  ('requestIdleCallback' in window) ? requestIdleCallback(go,{timeout:1500}) : setTimeout(go,600); }
 const protoHtml = () => `<span class="g"><span>모바일 히어로</span>${Object.entries(MH).map(([k,n])=>`<a href="${link('mh',k)}" aria-current="${k===mhk}" title="${n}">${k.toUpperCase()}</a>`).join('')}</span>`; 
 (()=>{ const im=document.querySelector('.orb img.s3d'); if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const still=im.getAttribute('src'), loop=im.dataset.loop; let pre=null;
