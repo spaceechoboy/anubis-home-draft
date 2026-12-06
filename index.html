@@ -44,6 +44,17 @@ body{background:#080e0d;position:relative;isolation:isolate}
 @media (prefers-reduced-motion:no-preference){.fl{animation:fl 7s ease-in-out infinite}.fl.b{animation-delay:-2s}.fl.c{animation-delay:-4s}.fl.d{animation-delay:-1s}.fl.e{animation-delay:-5s}.fl.f{animation-delay:-3s}}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
+.sh-hint{display:none}
+@media (min-width:761px){
+  .sh-hint{position:fixed;left:50%;bottom:26px;z-index:20;display:grid;justify-items:center;gap:8px;padding:6px 10px;transform:translateX(-50%);background:none;border:0;cursor:pointer;color:var(--t-faint);font-size:.68rem;font-weight:600;letter-spacing:.18em;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .sh-hint:hover{color:var(--t-muted)}
+  .sh-hint .ms{position:relative;width:22px;height:34px;border-radius:12px;border:1.5px solid rgba(214,224,216,.32)}
+  .sh-hint .ms::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--lime);animation:shh 1.8s cubic-bezier(.45,0,.25,1) infinite}
+  .sh-hint.off{opacity:0;transform:translate(-50%,8px);pointer-events:none}
+}
+@keyframes shh{0%{transform:translateY(0);opacity:0}25%{opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sh-hint .ms::after{animation:none;opacity:1}}
+
 .fl{--la:0deg;--li:0}
 .fl::after{content:'';position:absolute;inset:-2.5px;border-radius:inherit;padding:2.5px;pointer-events:none;
   background:conic-gradient(from calc(var(--la) - 70deg),rgb(255 255 255/0) 0deg,rgb(244 250 255/calc(var(--li)*.98)) 70deg,rgb(255 255 255/0) 140deg);
@@ -1221,6 +1232,11 @@ document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.ch
   addEventListener('scroll',glow,{passive:true}); addEventListener('resize',()=>{ place(); glow(); });
 })();
 if(mhk!=='x') window.MHERO?.(mhk);
+(()=>{ const b=document.createElement('button'); b.type='button'; b.className='sh-hint'; b.setAttribute('aria-label','아래로 내려 보기');
+  b.innerHTML='<span class="ms" aria-hidden="true"></span><span aria-hidden="true">SCROLL</span>'; document.body.appendChild(b);
+  const upd=()=>b.classList.toggle('off',scrollY>40); addEventListener('scroll',upd,{passive:true}); upd();
+  b.onclick=()=>{ const n=document.querySelector('.hero+.sec'); if(n) scrollTo({top:n.getBoundingClientRect().top+scrollY-40,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); };
+})();
 
 (()=>{ const hero=document.querySelector('.hero'), box=hero&&hero.querySelector(':scope>.lw'); if(!box) return;
   const tiles=[...box.querySelectorAll('.fl')].map(el=>({el,ic:el.querySelector('.ic')})); if(!tiles.length) return;
