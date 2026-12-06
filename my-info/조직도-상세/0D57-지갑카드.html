@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiLGNS · 조직도 지갑 카드</title>
+<link rel="stylesheet" href="wallet-card.css">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wallet-icon" viewBox="0 0 24 24"><path d="M4 8V6.5a2 2 0 0 1 1.7-2l11.2-1.6a1 1 0 0 1 1.1 1V7"/><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M20.5 11.5h-4a2 2 0 0 0 0 4h4"/></symbol>
+<symbol id="next-icon" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></symbol>
+</defs></svg>
+<main><div class="stage">
+<header class="plate"><h1>조직도</h1><div class="profile"><span>내 정보</span>
+<button id="bell" class="bell" aria-label="내 정보 · 팀 알림" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16.5h14c-1.6-1.8-2-3.4-2-6.5a5 5 0 0 0-10 0c0 3.1-.4 4.7-2 6.5Z"/><path d="M10 20a2.5 2.5 0 0 0 4 0M12 3v2"/></svg></button>
+</div></header>
+<div class="pair" id="cards"></div>
+<button id="preview-dot" class="text-button" aria-pressed="false">주의 예시</button> <button class="text-button" data-mode-preview="good" aria-pressed="false">승급 예시</button>
+<details class="basis"><summary>집계 기준 <span class="arrow" aria-hidden="true">▾</span></summary>
+<p>팀실적은 Day 66 공식 평가 기준입니다. 266F는 세 팀의 합계입니다. 각 팀에 해당하는 지갑은 미확인입니다.</p>
+<p>팀원은 12월 1일 유효 등록 지갑 기준입니다. P등급자는 Day 65 공개 표본에서 확인된 최소 지갑 수입니다.</p>
+<p>지갑 자산은 12월 3일 07:27 KST 블록 20,668,660 기준입니다. 투표권은 10기 가중치, LP 예치 가치는 등록 풀 5곳의 게이지 예치 지분을 DAI로 평가한 금액입니다.</p>
+<p>누적 팀 보상은 12월 3일 HELIX 커뮤니티 집계의 성장·네트워크·합의 누적 배정량입니다. 단위는 AiLGNS입니다.</p>
+</details></div></main>
+<dialog id="sheet" aria-labelledby="sheet-title"><header class="dialog-head"><h2 id="sheet-title"></h2><button id="close" class="close" aria-label="닫기" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="content" id="sheet-body"></div></dialog>
+
+<script src="wallet-card.js"></script>
+</body></html>

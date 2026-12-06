@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiLGNS 조직도 · 디자인 비교</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#252923;font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+main{width:min(1540px,100%);margin:auto;padding:clamp(20px,4vw,58px)}header{border-bottom:1px solid #b9c0b5;padding-bottom:20px}
+header small{font-weight:650;color:#596656}h1{font-size:clamp(31px,4vw,55px);letter-spacing:-.065em;line-height:1.04;margin:18px 0 13px}
+header p{margin:0;color:#50594d}nav{display:flex;gap:5px;flex-wrap:wrap;margin:20px 0 16px}
+button{background:none;color:#424a40;border:1px solid #adb6a8;border-radius:5px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:#26392e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #1877bb;outline-offset:3px}
+#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
+article{min-width:0;border-top:3px solid var(--key);padding-top:9px}.preview{display:grid;place-items:center;text-decoration:none;background:var(--back);overflow:hidden}
+img{display:block;width:100%;height:auto}.preview[data-mode=mobile] img{width:min(100%,248px)}
+h2{display:flex;align-items:baseline;gap:10px;margin:13px 0 4px;letter-spacing:-.055em;font-size:clamp(20px,2vw,28px)}h2 small{font:600 13px/1.5 ui-monospace,monospace;color:#526050}
+p{margin:0 0 10px}article p{font-size:14px;color:#4a5247;min-height:2.9em}.open{color:#243e2a;font-size:14px;font-weight:650;text-underline-offset:4px}.atlas{--key:#26583f;--back:#e8ecde}.signal{--key:#577849;--back:#101a1f}.prism{--key:#816189;--back:#39324b}
+@media(max-width:780px){#options{grid-template-columns:1fr}main{max-width:600px}article{margin-top:8px}article p{min-height:0}header{padding-bottom:14px}}
+</style></head>
+<body><main><header><small>아누비스 가이드 / AiLGNS</small><h1>조직도 디자인 비교</h1><p>266F와 활성 Power 상위 세 라인을 같은 조건으로 비교합니다.</p></header>
+<nav aria-label="비교 화면"><button data-mode="cards" aria-pressed="true">지갑 카드</button><button data-mode="desktop" aria-pressed="false">데스크톱 전체</button><button data-mode="mobile" aria-pressed="false">모바일 전체</button></nav>
+<div id="options"></div></main>
+<script>
+const designs=[
+ ['atlas','A','라인 지도','밝은 종이색 바탕에 진초록으로 내 지갑을 표시합니다. 직각 연결선과 왼쪽 정렬로 추천 경로를 따라갑니다.'],
+ ['signal','B','Power 관제실','짙은 청회색 바탕에서 Power 숫자를 강조합니다. 각 팀이 전체 라인 Power에서 차지하는 비중을 막대로 비교합니다.'],
+ ['prism','C','HELIX 프리즘','보랏빛 장면 위에 밝은 지갑 카드를 배치합니다. 가운데 정렬한 숫자와 밝은 연결선으로 선택 지점을 찾습니다.']
+];
+for(const [id,letter,name,copy] of designs){
+ const a=document.createElement('article');a.className=id;
+ const href='index.html?design='+id;
+ a.innerHTML='<a class="preview" href="'+href+'" aria-label="'+name+' 체험"><img data-id="'+id+'" alt="'+name+' 조직도"></a><h2><small>'+letter+'</small>'+name+'</h2><p>'+copy+'</p><a class="open" href="'+href+'">이 시안에서 조직도 열기 ↗</a>';
+ document.getElementById('options').append(a);
+}
+function compare(mode){
+ for(const img of document.querySelectorAll('img')){
+  const id=img.dataset.id;
+  img.src=mode==='cards'?'카드-'+id+'.png':'시안-'+id+'-'+(mode==='mobile'?'390':'1440')+'.png';
+  img.parentElement.dataset.mode=mode;
+ }
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+}
+document.querySelector('nav').onclick=e=>{if(e.target.matches('button'))compare(e.target.dataset.mode)};compare('cards');
+</script></body></html>

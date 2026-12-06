@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AiLGNS 내 정보 · 카드 검토판</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f8; --side:#fafcfd; --panel:#fff; --line:#dfe5ea; --text:#17212b; --sub:#586775;
+  --accent:#0b6b74; --on-accent:#fff; --soft:#e3f1f2; --ok:#1d7a4a; --wait:#a35f00; --hold:#6a5aa8;
+  --warn-bg:#fff3dc; --warn:#6f4300; --shadow:0 1px 2px rgba(20,40,60,.05),0 10px 28px rgba(20,40,60,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10161b; --side:#141c22; --panel:#1a232a; --line:#2d3942; --text:#eaf0f4; --sub:#9fb0bd;
+    --accent:#6fd0d6; --on-accent:#06282b; --soft:#19363a; --ok:#6fd39b; --wait:#f0b45a; --hold:#b7a8f2;
+    --warn-bg:#3a2c12; --warn:#ffd894; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--panel);color:var(--text);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.app{display:grid;grid-template-columns:284px minmax(0,1fr) 316px;min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;min-width:0}
+.side-head{padding:24px 20px 12px}
+.name{font-size:13px;font-weight:600;color:var(--sub)}
+.left{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.left strong{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.left span{color:var(--sub)}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.tally{font-size:13px;color:var(--sub);margin-top:8px}
+.side-head #exportBtn{margin-top:12px;width:100%}
+.tools{padding:4px 20px 12px;display:grid;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.chips button{border:1px solid transparent;background:none;border-radius:8px;padding:7px 2px;font-size:13px;color:var(--sub);cursor:pointer}
+.chips button:hover{background:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--soft);color:var(--text);border-color:var(--accent);font-weight:600}
+.field{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 11px;min-width:0}
+.list-wrap{overflow:auto;flex:1;min-height:0;padding:4px 10px 20px}
+.item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}
+.item:hover{background:var(--soft)}
+.item[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.item:focus-visible{outline-offset:-3px}
+.item b{display:block;font-weight:600;line-height:1.35}
+.item small{color:var(--sub);font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--wait)}
+.dot[data-s="승인"]{background:var(--ok)}
+.dot[data-s="보류"]{background:var(--hold)}
+.memo-mark{font-size:11px;color:var(--accent);font-weight:600}
+.none{padding:20px 10px;color:var(--sub);display:grid;gap:10px;justify-items:start}
+.side-foot{padding:12px 20px 18px;border-top:1px solid var(--line);display:grid;gap:6px}
+.save{font-size:12px;color:var(--sub)}
+.save.bad{color:var(--wait);font-weight:600}
+
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;min-height:40px;padding:7px 14px;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-disabled=true]{opacity:.42;cursor:default;border-color:var(--line)}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+
+main{min-width:0;padding:20px 28px 48px}
+main:focus{outline:none}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pos{font-variant-numeric:tabular-nums;color:var(--sub);margin-right:auto;font-size:14px}
+.notice{margin:0 0 14px;background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;white-space:pre-line}
+.toggle-list{display:none}
+.stage{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.slot{min-width:0;max-width:540px;width:100%;margin:0 auto}
+.slot-label{font-size:13px;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.card img{display:block;width:100%;height:auto}
+.card-in{padding:24px}
+.card h2{font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.metric{margin-top:14px;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric span{font-size:16px;font-weight:500;color:var(--sub);margin-left:5px;letter-spacing:0}
+.summary{margin-top:10px;color:var(--sub)}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--sub)}
+.rows dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cta{padding:0 24px 24px}
+.cta .btn{width:100%;min-height:46px}
+.card img + .cta{padding-top:20px}
+.img-note{font-size:13px;color:var(--wait);margin-top:8px}
+.empty{padding:72px 16px;text-align:center;color:var(--sub);display:grid;gap:14px;justify-items:center}
+
+.review{border-left:1px solid var(--line);background:var(--side);padding:24px 22px 48px;min-width:0}
+.review-in{position:sticky;top:24px;display:grid;gap:22px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.label{font-size:13px;font-weight:600;color:var(--sub);padding:0;margin-bottom:7px;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:block;text-align:center;padding:9px 4px}
+.seg label+label span{border-left:1px solid var(--line)}
+.seg input:checked+span{background:var(--soft);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:-3px}
+.origin{font-size:13px;color:var(--sub);margin-top:6px}
+textarea.field{min-height:120px;resize:vertical;display:block;line-height:1.55}
+.info{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.info dt{font-size:13px;color:var(--sub)}
+.info dd{white-space:pre-line}
+
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,16,22,.5)}
+.dlg{padding:24px}
+.dlg-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);padding:8px 0;margin:-8px 0 8px}.dlg-head .btn{flex:none}.dlg-foot:not(:has(a[href])){display:none}
+.dlg h2{font-size:20px;line-height:1.35}
+.dlg-list{margin-top:16px;display:grid;gap:10px}
+.dlg-list li{padding-left:14px;position:relative}
+.dlg-list li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+#dlg[data-card-id="team"]{width:min(840px,calc(100vw - 24px))}
+#dlg[data-card-id="team"]:has([data-team-view="overview"]){width:min(560px,calc(100vw - 24px))}
+.dlg-src{margin-top:18px;font-size:13px;color:var(--sub);white-space:pre-line}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:22px;flex-wrap:wrap}
+
+@media (max-width:1120px){
+  .app{grid-template-columns:264px minmax(0,1fr)}
+  .review{grid-column:2;border-left:0;border-top:1px solid var(--line)}
+  .review-in{position:static;max-width:540px;margin:0 auto}
+  .side{grid-row:1 / span 2}
+}
+@media (max-width:760px){
+  .app{display:block;padding-bottom:76px}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .side-head{padding:18px 16px 12px}
+  .left strong{font-size:38px}
+  .toggle-list{display:inline-flex;margin-left:auto;align-self:center}
+  .side-body{display:none}
+  .side.open .side-body{display:block}
+  .tools{padding:0 16px 10px}
+  .list-wrap{max-height:46vh;padding:0 6px 12px}
+  .side-foot{padding:10px 16px 14px}
+  main{padding:16px 16px 28px}
+  .nav-btns{position:fixed;z-index:10;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid!important;grid-template-columns:1fr 1.35fr 1.35fr 1fr}
+  .nav-btns .btn{padding:7px 4px}
+  .review{padding:22px 16px 32px}
+  .card-in{padding:20px}
+  .cta{padding:0 20px 20px}
+  .metric{font-size:34px}
+  .field{font-size:16px}
+}
+.nav-btns{display:flex;gap:6px}
+.side-body{min-height:0}
+@media (min-width:761px){.side-body{display:flex;flex-direction:column;flex:1}}
+
+.subhead{font-size:15px;margin:15px 0 0}.subhead + .rows{margin-top:7px}.dlg-list{margin-top:16px}.name{font-size:21px;line-height:1.3;color:var(--text);letter-spacing:-.035em;font-weight:680}.name span{display:block;font-size:13px;letter-spacing:0;color:var(--sub);font-weight:500;margin:5px 0 18px}
+.left strong{font-size:32px}.card{box-shadow:none;border-radius:8px}.card .cta .btn{background:transparent;color:var(--text);border-color:var(--line);justify-content:space-between}.card .cta .btn:after{content:'›';font-size:19px;color:var(--sub)}
+.stage{margin-top:34px}.related{display:flex;flex-wrap:wrap;align-items:center;max-width:540px;margin:18px auto 0;gap:6px 16px;font-size:13px}.related h3{font-size:12px;font-weight:550;color:var(--sub)}.related a,.doclink{color:var(--accent);text-underline-offset:3px}.doclink{font-size:12px;width:fit-content}
+.activity-days{margin:20px -1px 0;padding:15px 14px 12px;background:var(--soft);border-radius:6px}.activity-days figcaption{font-size:12px;color:var(--sub);font-weight:600}.activity-plot{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center}.day{min-height:77px;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.day strong,.day small{font-size:11px;font-variant-numeric:tabular-nums}.day strong{font-weight:560}.day small{color:var(--sub)}.day-bar{background:var(--accent);border-radius:2px 2px 0 0;width:min(21px,80%)}
+@media(max-width:760px){.stage{margin-top:16px}.name{font-size:18px}.name span{display:inline;margin-left:8px}.left strong{font-size:25px}.activity-days{padding-inline:6px}.day small{font-size:10px}}
+.history {border-bottom:1px solid var(--line);padding-bottom:13px}.history summary{color:var(--text);font-size:13px;font-weight:600;cursor:pointer}.history blockquote{margin:12px 0 8px;padding-left:10px;border-left:2px solid var(--line);white-space:pre-line}.history p,.history blockquote{font-size:13px}.history p{color:var(--sub)}.history h4{margin-bottom:6px}.timeline-picker{font-size:12px;color:var(--sub)}.timeline-picker select{border:1px solid var(--line);color:var(--text);background:var(--panel);padding:5px;border-radius:5px}.invitation-preview{width:100%;height:195px;border:0;display:block;margin:12px 0}.route-link{display:inline-block;color:var(--accent);padding:8px 0}.review-in{max-height:calc(100dvh - 44px);overflow:auto}.nav .pos{margin-left:auto}
+@media(max-width:760px){.review-in{max-height:none;overflow:visible}.timeline-picker{display:block}}
+.live-read{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}.live-read h3{font-size:15px}.live-read p{font-size:13px;margin:5px 0;color:var(--sub)}.live-read .btn{margin:6px 0}.live-read .rows{margin-top:4px}.global-basis{font-size:12px;color:var(--sub);margin:0 0 12px;line-height:1.5}.invite-actions{display:grid;margin-top:12px}.invite-actions a{display:flex;justify-content:space-between;align-items:center;min-height:47px;text-decoration:none;color:var(--text);border-top:1px solid var(--line)}.invite-actions a::after{content:"›";color:var(--sub)}.invite-actions a:hover{text-decoration:underline}
+.slot[data-card="balances"],.slot[data-card="referrals"],.slot[data-card="liquidity"]{max-width:350px}
+.slot[data-card="referrals"] .card-in{padding:15px 18px 6px}
+.slot[data-card="voting"]{max-width:342px}.slot[data-card="ve-lock"]{max-width:310px}
+/* Anubis Guide product tokens for the cards inside the review workspace. */
+:root{--surface-card:#fff;--text-strong:#16240f;--text-secondary:#4c5a3c;--text-muted:#596747;--text-accent:#3b7722;--border-card:rgba(22,36,15,.12);--accent-wash:rgba(59,119,34,.12)}
+@media(prefers-color-scheme:dark){:root{--surface-card:#0e1912;--text-strong:#fff;--text-secondary:#a8b5ac;--text-muted:#89968c;--text-accent:#9be356;--border-card:rgba(155,227,86,.12);--accent-wash:rgba(155,227,86,.12)}}
+.product-card{color:var(--text-strong);--bg:var(--surface-card);--panel:var(--surface-card);--card-bg:var(--surface-card);--fg:var(--text-strong);--text:var(--text-strong);--sub:var(--text-secondary);--muted:var(--text-muted);--dim:var(--text-muted);--accent:var(--text-accent);--line:var(--border-card);--border:var(--border-card);--soft:var(--accent-wash)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">카드로 이동</a>
+<div class="app">
+  <aside class="side" id="side" aria-label="카드 목록">
+    <div class="side-head">
+      <h1 class="name">AiLGNS 내 정보 <span>카드 검토판</span></h1>
+      <div class="left">
+        <strong id="leftNum">0</strong><span>남은 검토</span>
+        <button class="btn toggle-list" id="toggleList" type="button" aria-expanded="false" aria-controls="sideBody">목록</button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <p class="tally" id="tally"></p>
+      <button class="btn" id="exportBtn" type="button">수정 목록 내보내기</button>
+    </div>
+    <div class="side-body" id="sideBody">
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="검토 상태"></div>
+        <select class="field" id="groupSel" aria-label="묶음"></select>
+        <input class="field" id="search" type="search" placeholder="카드 찾기" aria-label="카드 찾기" autocomplete="off">
+      </div>
+      <div class="list-wrap">
+        <ul id="list"></ul>
+        <div class="none" id="listNone" hidden>
+          <span>해당 카드 없음</span>
+        </div>
+      </div>
+      <div class="side-foot">
+        <p class="save" id="saveState" role="status"></p>
+        <a class="doclink" href="데이터-검증표.md" target="_blank" rel="noopener">데이터 검증표 ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <p class="notice" id="notice" role="status" hidden></p>
+    <details class="global-basis"><summary id="basis"></summary><p id="activityBasis"></p></details>
+    <div class="nav" id="nav">
+      <label class="timeline-picker">타임라인 <select id="timelineLocale" aria-label="타임라인 언어"><option value="ko">한국어 · 서울</option><option value="en">English · UTC</option><option value="ja">日本語 · 東京</option><option value="zh">中文 · 上海</option></select></label>
+      <span class="pos" id="pos" aria-live="polite"></span>
+      <button class="btn" id="pinBtn" type="button" aria-pressed="false">비교 고정</button>
+      <div class="nav-btns" role="group" aria-label="카드 이동">
+        <button class="btn" id="firstBtn" type="button">처음</button>
+        <button class="btn" id="prevBtn" type="button" aria-keyshortcuts="ArrowLeft">이전</button>
+        <button class="btn" id="nextBtn" type="button" aria-keyshortcuts="ArrowRight">다음</button>
+        <button class="btn" id="lastBtn" type="button">끝</button>
+      </div>
+    </div>
+    <div class="stage" id="stage"></div><nav id="related" class="related" aria-label="연결된 카드"></nav>
+    <div class="empty" id="empty" hidden>
+      <p id="emptyText"></p>
+      <button class="btn" id="clearBtn" type="button">필터 지우기</button>
+    </div>
+  </main>
+
+  <section class="review" id="review" aria-label="검토" hidden>
+    <div class="review-in">
+      <details id="reviewHistory" class="history"><summary>지난 검토와 반영 내용</summary><div id="priorText"></div></details>
+      <fieldset>
+        <legend>검토 상태</legend>
+        <div class="seg" id="seg"></div>
+        <p class="origin" id="origin"></p>
+      </fieldset>
+      <div>
+        <label class="label" for="memo">다음 수정 메모</label>
+        <textarea class="field" id="memo" lang="ko" placeholder="이번 시안에서 바꾸고 싶은 점"></textarea>
+      </div>
+      <dl class="info" id="info"></dl>
+      <a class="btn" id="openLink" target="_blank" rel="noopener noreferrer" hidden>연결 시안 열기</a>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <header class="dlg-head"><h2 id="dlgTitle"></h2><button class="btn" id="dlgClose" type="button">닫기</button></header>
+    <div id="dlgBody"></div>
+    <div class="dlg-foot">
+      <a class="btn" id="dlgLink" target="_blank" rel="noopener noreferrer" hidden>연결 시안 열기</a>
+
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="notice">자바스크립트를 켜야 사용할 수 있습니다.</p></noscript>
+<script src="./카드화살표.js?v=midlight"></script>
+<script src="./상세화면.js?v=1"></script>
+<script src="./실제카드.js?v=layout-entry"></script>
+<script src="../조직도-상세/kpi-link.js"></script>
+<script src="./팀원활동-근거.js"></script>
+<script src="./에포크카드.js?v=layout-entry"></script>
+<script src="./power-review.js"></script>
+<script src="./지갑카드.js?v=layout-entry"></script>
+<script src="./팀집계-근거.js?v=r12-team-activity"></script>
+<script src="./팀목록.js?v=layout-entry"></script>
+<script src="./현재조회.js"></script>
+<script src="./카드목록.js?v=r12-team-activity" charset="utf-8"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STAGES = ['검토', '보류', '승인'];
+  var reviewRound = window.AILGNS_REVIEW?.round;
+  var PREFIX = 'ailgns-review:r' + reviewRound + ':';
+  if (reviewRound) document.querySelector('.name span').textContent = reviewRound + '차 카드 검토판';
+  var adapters = [window.AnubisEpoch, window.AnubisWallet, window.AnubisTeam].filter(Boolean);
+  var timeline = document.getElementById('timelineLocale');
+  function formatTime(value) {
+    var options = {ko:['ko-KR','Asia/Seoul'],en:['en-US','UTC'],ja:['ja-JP','Asia/Tokyo'],zh:['zh-CN','Asia/Shanghai']};
+    var pair = options[timeline.value] || options.ko;
+    return new Intl.DateTimeFormat(pair[0], {timeZone:pair[1], month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'}).format(new Date(value));
+  }
+  function moduleElement(method, c) {
+    for (var adapter of adapters) {
+      var result = adapter[method] && adapter[method](c);
+      if (result) return result;
+    }
+    return null;
+  }
+  function $(id) { return document.getElementById(id); }
+  function str(v) { return v === null || v === undefined ? '' : String(v); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function list(v) { return Array.isArray(v) ? v : []; }
+
+  /* 자료 읽기 */
+  var notices = [];
+  var raw = window.AILGNS_REVIEW;
+  var loaded = !!(raw && Array.isArray(raw.cards));
+  var cards = [];
+  var byId = new Map();
+  if (loaded) {
+    var skipped = 0;
+    raw.cards.forEach(function (c) {
+      var id = c && typeof c === 'object' ? str(c.id).trim() : '';
+      if (!id || byId.has(id)) { skipped++; return; }
+      var stage = str(c.stage).trim();
+      var card = {
+        id: id, order: cards.length,
+        title: str(c.title) || id,
+        group: str(c.group), rawStage: stage,
+        stage: STAGES.indexOf(stage) >= 0 ? stage : '검토',
+        pagePeriod: true, formatTime: formatTime, placement: str(c.placement), summary: str(c.summary),
+        metric: str(c.metric), unit: str(c.unit),
+        rows: list(c.rows).filter(Array.isArray).map(function (r) { return [str(r[0]), str(r[1])]; }),
+        action: str(c.action),
+        detail: list(c.detail).map(str).filter(Boolean),
+        source: str(c.source), verification: str(c.verification),
+        image: safeUrl(c.image), link: safeUrl(c.link)
+      };
+      cards.push(card);
+      byId.set(id, card);
+    });
+    if (skipped) notices.push('식별자가 없거나 겹쳐 제외한 카드 ' + skipped + '개');
+  }
+
+  function safeUrl(v) {
+    var s = str(v).trim();
+    if (!s) return '';
+    try {
+      var u = new URL(s, document.baseURI);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      if (u.protocol === 'file:' && location.protocol === 'file:') return u.href;
+    } catch (e) {}
+    return '';
+  }
+
+  /* 저장 */
+  var store = null;
+  var storeOk = true;
+  var dirty = false;
+  try {
+    store = window.localStorage;
+    store.setItem(PREFIX + '~확인', '1');
+    store.removeItem(PREFIX + '~확인');
+  } catch (e) {
+    storeOk = false;
+  }
+  var records = new Map();
+
+  function key(id) { return PREFIX + 'card:' + id; }
+  function parseRecord(text) {
+    var r = JSON.parse(text);
+    if (!r || typeof r !== 'object' || Array.isArray(r)) throw new Error('형식');
+    return {
+      stage: STAGES.indexOf(r.stage) >= 0 ? r.stage : null,
+      memo: typeof r.memo === 'string' ? r.memo : '',
+      updatedAt: str(r.updatedAt)
+    };
+  }
+  function canonical(id) {
+    return raw && Object.hasOwn(raw.aliases || {},id) ? raw.aliases[id] : id;
+  }
+  var rounds = loaded ? raw.reviewHistory || [] : [];
+  function migrateDrafts(c) {
+    var flag = key(c.id) + ':imported';
+    if (store.getItem(flag) || store.getItem(key(c.id))) return;
+    var combined = {stage:null, memo:'', updatedAt:''};
+    var imported = new Set();
+    var sources = [c.id].concat(Object.keys(raw.aliases).filter(id => canonical(id) === c.id));
+    for (var id of sources) {
+      var previous = null, sourceRound = 0;
+      for (var version = reviewRound - 1; version >= 1; version--) {
+        var old = version === 1 ? 'ailgns-review:' : 'ailgns-review:r' + version + ':';
+        previous = store.getItem(old + 'card:' + id);
+        if (previous) { sourceRound = version; break; }
+        // Imported-and-cleared feedback belongs to the newer review round.
+        var priorId = id === 'vote-participation' || id === 'rate' ? id : canonical(id);
+        if (version >= 3 && (store.getItem(old + 'card:' + id + ':imported') || store.getItem(old + 'card:' + priorId + ':imported'))) break;
+        if (version === 2 && store.getItem(old + 'card:' + (id === 'pool-positions' ? 'liquidity:pool-migrated' : id + ':migrated'))) break;
+      }
+      if (!previous) continue;
+      var draft = parseRecord(previous);
+      var feedback = rounds.slice().reverse().flatMap(r => r.items.map(item => ({round:r.round, item}))).find(x => x.item.id === id);
+      var sent = feedback && feedback.item;
+      if (sent && feedback.round >= sourceRound && Date.parse(draft.updatedAt) <= Date.parse(sent.updatedAt)) continue;
+      var baseline = sent && feedback.round >= sourceRound ? sent : null;
+      var memo = baseline && draft.memo === baseline.memo ? '' : draft.memo;
+      var stage = baseline && draft.stage === baseline.reviewStage ? null : draft.stage;
+      if (!memo && !stage) continue;
+      if (stage && id === c.id) combined.stage = stage === c.stage ? null : stage;
+      var note = id === c.id ? memo : [sent ? sent.title : id,stage,memo].filter(Boolean).join(' · ');
+      if (note && !imported.has(note)) {
+        imported.add(note);
+        combined.memo = [combined.memo,note].filter(Boolean).join('\n\n');
+      }
+      if (draft.updatedAt > combined.updatedAt) combined.updatedAt = draft.updatedAt;
+    }
+    if (combined.memo || combined.stage) store.setItem(key(c.id),JSON.stringify(combined));
+    store.setItem(flag,'1');
+  }
+  (function restore() {
+    if (!store) return;
+    var bad = 0;
+    cards.forEach(function (c) {
+      try {
+        migrateDrafts(c);
+        var saved = store.getItem(key(c.id));
+        if (saved) records.set(c.id,parseRecord(saved));
+      } catch (e) { bad++; }
+    });
+    if (bad) notices.push('읽지 못한 저장 기록 ' + bad + '개');
+  })();
+
+  function stageOf(c) {
+    var r = records.get(c.id);
+    return r && r.stage ? r.stage : c.stage;
+  }
+  function memoOf(c) {
+    var r = records.get(c.id);
+    return r ? r.memo : '';
+  }
+  function changed(c) {
+    return stageOf(c) !== c.stage || memoOf(c).trim() !== '';
+  }
+  function update(c, patch) {
+    var old = records.get(c.id) || { stage: null, memo: '' };
+    var r = {
+      stage: 'stage' in patch ? patch.stage : old.stage,
+      memo: 'memo' in patch ? patch.memo : old.memo,
+      updatedAt: new Date().toISOString()
+    };
+    var blank = !r.stage && r.memo === '';
+    if (blank) records.delete(c.id); else records.set(c.id, r);
+    try {
+      if (!store) throw new Error('차단');
+      if (blank) store.removeItem(key(c.id));
+      else store.setItem(key(c.id), JSON.stringify(r));
+      storeOk = true;
+      dirty = false;
+      /* 앞서 저장하지 못한 카드도 다시 저장 */
+      pending.delete(c.id);
+      pending.forEach(function (id) {
+        var p = records.get(id);
+        if (p) store.setItem(key(id), JSON.stringify(p));
+        else store.removeItem(key(id));
+        pending.delete(id);
+      });
+    } catch (e) {
+      storeOk = false;
+      dirty = true;
+      pending.add(c.id);
+    }
+    renderSave();
+  }
+  var pending = new Set();
+
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === null) {
+      records.clear();
+    } else {
+      var base = PREFIX + 'card:';
+      if (e.key.indexOf(base) !== 0) return;
+      var id = e.key.slice(base.length);
+      if (!byId.has(id)) return;
+      if (e.newValue === null) records.delete(id);
+      else { try { records.set(id, parseRecord(e.newValue)); } catch (err) { return; } }
+    }
+    renderList();
+    renderReview();
+    renderNav();
+    renderStage();
+  });
+
+  /* 상태 */
+  var filter = { stage: '전체', group: '', q: '' };
+  var current = null;
+  var lastId = null;
+  var pinned = null;
+
+  function visible() {
+    var q = filter.q.trim().toLocaleLowerCase();
+    return cards.filter(function (c) {
+      if (filter.stage !== '전체' && stageOf(c) !== filter.stage) return false;
+      if (filter.group && c.group !== filter.group) return false;
+      if (q) {
+        var text = [c.id, c.title, c.group, c.summary, c.placement].join(' ').toLocaleLowerCase();
+        if (text.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  /* 필터 */
+  var chipBtns = ['전체'].concat(STAGES).map(function (s) {
+    var b = el('button', '', s);
+    b.type = 'button';
+    b.addEventListener('click', function () { filter.stage = s; onFilter(); });
+    $('chips').appendChild(b);
+    return { s: s, b: b };
+  });
+  (function groups() {
+    var names = Array.from(new Set(cards.map(function (c) { return c.group; }).filter(Boolean)));
+    var sel = $('groupSel');
+    if (names.length < 2) { sel.hidden = true; return; }
+    [''].concat(names).forEach(function (n) {
+      var o = el('option', '', n || '모든 묶음');
+      o.value = n;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { filter.group = sel.value; onFilter(); });
+  })();
+  $('search').addEventListener('input', function () { filter.q = this.value; onFilter(); });
+
+  function onFilter() {
+    var v = visible();
+    if (!current || v.indexOf(current) < 0) {
+      var last = lastId ? byId.get(lastId) : null;
+      var next = last && v.indexOf(last) >= 0 ? last : v[0] || null;
+      if (next) { setCurrent(next); return; }
+      current = null;
+    }
+    renderAll();
+  }
+  function resetFilter() {
+    filter = { stage: '전체', group: '', q: '' };
+    $('search').value = '';
+    if (!$('groupSel').hidden) $('groupSel').value = '';
+  }
+  $('clearBtn').addEventListener('click', function () {
+    resetFilter();
+    onFilter();
+    $('main').focus();
+  });
+
+  /* 이동 */
+  function setCurrent(c) {
+    current = c;
+    lastId = c.id;
+    var h = '#' + encodeURIComponent(c.id);
+    if (location.hash !== h) location.hash = h;
+    renderAll();
+  }
+  function hashId() {
+    var h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) {}
+    return canonical(h);
+  }
+  window.addEventListener('hashchange', function () {
+    var id = hashId();
+    if (!id) return;
+    var c = byId.get(id);
+    if (!c) { say('없는 카드: ' + id); return; }
+    if (c === current) { followAlias(location.hash.slice(1)); return; }
+    var oldHash = location.hash.slice(1);
+    say('');
+    if (visible().indexOf(c) < 0) resetFilter();
+    setCurrent(c);
+    followAlias(oldHash);
+  });
+  function targets() {
+    var v = visible();
+    if (!current) return { first: null, prev: null, next: null, last: null, v: v, i: -1 };
+    var before = v.filter(function (c) { return c.order < current.order; });
+    var after = v.filter(function (c) { return c.order > current.order; });
+    return {
+      v: v, i: v.indexOf(current),
+      first: before[0] || null,
+      prev: before[before.length - 1] || null,
+      next: after[0] || null,
+      last: after[after.length - 1] || null
+    };
+  }
+  ['first', 'prev', 'next', 'last'].forEach(function (k) {
+    $(k + 'Btn').addEventListener('click', function () { move(k); });
+  });
+  function move(k) {
+    var c = targets()[k];
+    if (c) { say(''); setCurrent(c); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || $('dlg').open) return;
+    if (e.defaultPrevented || e.composedPath().some(function (n) {
+      return n.matches && n.matches('input,textarea,select,[role="tab"],button[data-day]');
+    })) return;
+    e.preventDefault();
+    move(e.key === 'ArrowLeft' ? 'prev' : 'next');
+  });
+  $('skip').addEventListener('click', function (e) { e.preventDefault(); $('main').focus(); });
+
+  function openSide(on) {
+    $('side').classList.toggle('open', on);
+    $('toggleList').setAttribute('aria-expanded', String(on));
+  }
+  $('toggleList').addEventListener('click', function () {
+    openSide(!$('side').classList.contains('open'));
+  });
+
+  /* 그리기 */
+  function say(text) {
+    $('notice').textContent = text;
+    $('notice').hidden = !text;
+  }
+  function renderSave() {
+    var s = $('saveState');
+    s.textContent = storeOk ? '자동 저장' : '자동 저장 불가 · 내보내기로 보관';
+    s.classList.toggle('bad', !storeOk);
+  }
+  function renderList() {
+    var count = { '검토': 0, '보류': 0, '승인': 0 };
+    cards.forEach(function (c) { count[stageOf(c)]++; });
+    $('leftNum').textContent = count['검토'];
+    $('barFill').style.width = (cards.length ? count['승인'] / cards.length * 100 : 0) + '%';
+    $('tally').textContent = '승인 ' + count['승인'] + ' · 보류 ' + count['보류'] + ' · 전체 ' + cards.length;
+    chipBtns.forEach(function (x) { x.b.setAttribute('aria-pressed', String(x.s === filter.stage)); });
+
+    var n = cards.filter(changed).length;
+    $('exportBtn').textContent = '수정 목록 내보내기' + (n ? ' ' + n : '');
+    $('exportBtn').setAttribute('aria-disabled', String(!n));
+
+    var box = $('list');
+    var active = document.activeElement;
+    var focusId = active && box.contains(active) ? active.dataset.id : null;
+    var v = visible();
+    box.textContent = '';
+    v.forEach(function (c) {
+      var li = el('li');
+      var a = el('a', 'item');
+      a.href = '#' + encodeURIComponent(c.id);
+      a.dataset.id = c.id;
+      if (c === current) a.setAttribute('aria-current', 'true');
+      var dot = el('span', 'dot');
+      dot.dataset.s = stageOf(c);
+      dot.setAttribute('aria-hidden', 'true');
+      var t = el('span');
+      t.appendChild(el('b', '', c.title));
+      t.appendChild(el('small', '', [stageOf(c), c.group].filter(Boolean).join(' · ')));
+      a.appendChild(dot);
+      a.appendChild(t);
+      if (memoOf(c).trim()) a.appendChild(el('span', 'memo-mark', '메모'));
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        say('');
+        var mobile = $('side').classList.contains('open');
+        openSide(false);
+        setCurrent(c);
+        if (mobile) { $('main').focus(); $('main').scrollIntoView(); }
+      });
+      li.appendChild(a);
+      box.appendChild(li);
+      if (c.id === focusId) a.focus({ preventScroll: true });
+    });
+    $('listNone').hidden = v.length > 0;
+  }
+  function keepVisible() {
+    var a = $('list').querySelector('[aria-current]');
+    var wrap = $('list').parentNode;
+    if (!a || !wrap.clientHeight) return;
+    var r = a.getBoundingClientRect();
+    var w = wrap.getBoundingClientRect();
+    if (r.top < w.top) wrap.scrollTop -= w.top - r.top + 8;
+    else if (r.bottom > w.bottom) wrap.scrollTop += r.bottom - w.bottom + 8;
+  }
+  function renderNav() {
+    var t = targets();
+    ['first', 'prev', 'next', 'last'].forEach(function (k) {
+      $(k + 'Btn').setAttribute('aria-disabled', String(!t[k]));
+    });
+    $('pos').textContent = !current ? '' : t.i >= 0 ? (t.i + 1) + ' / ' + t.v.length : '현재 필터 밖';
+    $('pinBtn').hidden = !current;
+    $('pinBtn').textContent = !pinned ? '비교 고정' : '고정 해제';
+    $('pinBtn').setAttribute('aria-pressed', String(!!pinned));
+    $('nav').hidden = !current;
+  }
+  $('pinBtn').addEventListener('click', function () {
+    pinned = pinned ? null : current;
+    renderNav();
+    renderStage();
+  });
+
+  function rowsNode(c) {
+    var dl = el('dl', 'rows');
+    c.rows.forEach(function (r) {
+      var d = el('div');
+      d.appendChild(el('dt', '', r[0]));
+      d.appendChild(el('dd', '', r[1]));
+      dl.appendChild(d);
+    });
+    return dl;
+  }
+  function ctaNode(c) {
+    if (c.id === 'referrals' || c.id === 'grade') return null;
+    var label = c.action || (c.detail.length ? '자세히 보기' : '');
+    if (!label) return null;
+    var w = el('div', 'cta');
+    if (c.id === 'organization' && c.link) {
+      var a = el('a','btn main',label);
+      a.href = productLink(c);
+      a.target='_blank';
+      a.rel='noopener';
+      w.appendChild(a);
+      return w;
+    }
+    var b = el('button', 'btn main', label);
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function () { openDialog(c); });
+    w.appendChild(b);
+    return w;
+  }
+  function cardNode(c) {
+    var card = el('article', 'card product-card');
+    card.setAttribute('aria-label', c.title);
+    var inner = el('div', 'card-in');
+    inner.appendChild(el('h2', '', c.title));
+    if (c.metric) {
+      var m = el('p', 'metric', c.metric);
+      if (c.unit) m.appendChild(el('span', '', c.unit));
+      inner.appendChild(m);
+    }
+    if (c.summary) inner.appendChild(el('p', 'summary', c.summary));
+    if (c.rows.length) inner.appendChild(rowsNode(c));
+    card.appendChild(inner);
+    var cta = ctaNode(c);
+    if (cta) card.appendChild(cta);
+    return card;
+  }
+  function slotNode(c, label) {
+    var slot = el('div', 'slot');
+    slot.dataset.card = c.id;
+    if (label) {
+      var l = el('div', 'slot-label');
+      l.appendChild(el('span', '', label));
+      l.appendChild(el('span', '', stageOf(c)));
+      slot.appendChild(l);
+    }
+    var native = moduleElement('mount',c) || (window.AnubisPreview && window.AnubisPreview.mount(c));
+    if (native) { native.classList.add('product-card'); slot.appendChild(native); return slot; }
+    if (!c.image) { slot.appendChild(cardNode(c)); return slot; }
+    var card = el('article', 'card product-card');
+    card.setAttribute('aria-label', c.title);
+    var img = el('img');
+    img.alt = [c.title, [c.metric, c.unit].filter(Boolean).join(' '), c.summary].filter(Boolean).join(' · ');
+    img.addEventListener('error', function () {
+      card.replaceWith(cardNode(c));
+      slot.appendChild(el('p', 'img-note', '이미지를 불러오지 못해 글자로 표시'));
+    }, { once: true });
+    card.appendChild(img);
+    var cta = ctaNode(c);
+    if (cta) card.appendChild(cta);
+    slot.appendChild(card);
+    img.src = c.image;
+    return slot;
+  }
+  var relations = {
+    'member-activity':['team','team-reward','organization'], 'team-reward':['member-activity'],
+    grade:['team','member-activity','ve-lock'], profile:['voting','power','referrals'],
+    team:['member-activity','referrals','organization'], voting:['ve-lock'],
+    've-lock':['voting'],
+    power:['balances'], balances:['ve-lock','liquidity'], liquidity:['balances'],
+    referrals:['team','profile'], organization:['team','member-activity']
+  };
+  function renderRelated() {
+    var nav = $('related');
+    nav.replaceChildren();
+    if (!current || !relations[current.id]) return;
+    nav.appendChild(el('h3', '', '연결된 카드'));
+    relations[current.id].forEach(function (id) {
+      var target = byId.get(id);
+      if (!target) return;
+      var a = el('a', '', target.title + ' ›');
+      a.href = '#' + encodeURIComponent(id);
+      nav.appendChild(a);
+    });
+  }
+  function renderStage() {
+    var s = $('stage');
+    s.textContent = '';
+    s.hidden = !current;
+    $('empty').hidden = !!current;
+    renderRelated();
+    if (!current) {
+      $('emptyText').textContent = !loaded ? '카드목록.js를 불러오지 못했습니다.' : cards.length ? '해당 카드 없음' : '카드가 없습니다.';
+      $('clearBtn').hidden = !cards.length;
+      return;
+    }
+    if (pinned && pinned !== current) {
+      s.appendChild(slotNode(pinned, '고정 카드'));
+      s.appendChild(slotNode(current, '현재 카드'));
+    } else {
+      s.appendChild(slotNode(current, pinned ? '고정 카드' : ''));
+    }
+  }
+
+  /* 검토 입력 */
+  var radios = STAGES.map(function (s) {
+    var l = el('label');
+    var i = el('input');
+    i.type = 'radio';
+    i.name = 'review-stage';
+    i.value = s;
+    i.addEventListener('change', function () {
+      if (!current || !i.checked) return;
+      update(current, { stage: s === current.stage ? null : s });
+      if (visible().indexOf(current) < 0) { onFilter(); return; }
+      renderList(); renderNav(); renderOrigin();
+      if (pinned) renderStage();
+    });
+    l.appendChild(i);
+    l.appendChild(el('span', '', s));
+    $('seg').appendChild(l);
+    return i;
+  });
+  $('memo').addEventListener('input', function () {
+    if (!current) return;
+    update(current, { memo: this.value });
+    renderList();
+  });
+  function renderOrigin() {
+    if (!current) return;
+    var known = current.rawStage === current.stage;
+    var diff = stageOf(current) !== current.stage;
+    $('origin').textContent = !known
+      ? '자료 단계: ' + (current.rawStage || '없음') + ' → 검토로 표시'
+      : diff ? '자료 단계: ' + current.stage : '';
+  }
+  function productLink(c) {
+    if (!c.link) return '';
+    var url = new URL(c.link);
+    if (decodeURI(url.pathname).endsWith('팀원-업무시안.html')) url.searchParams.set('lang',timeline.value);
+    return url.href;
+  }
+  function linkLabel(c) {
+    return {profile:'수령자 프로필 시안 열기 ↗',team:'주소·별명 조회 시안 ↗',referrals:'조직 관리 열기 ↗',invite:'초대장 편집 ↗',gift:'이용권 보관·선물 ↗',lookup:'주소·별명으로 찾기 ↗',organization:'기존 조직도 연결 시안 ↗','member-report':'팀원·팀장 연결 시안 ↗'}[c.id] || '연결 시안 열기 ↗';
+  }
+  function setLink(a, href) {
+    a.hidden = !href;
+    if (href) a.href = href; else a.removeAttribute('href');
+  }
+  function renderReview() {
+    $('review').hidden = !current;
+    if (!current) return;
+    var st = stageOf(current);
+    radios.forEach(function (r) { r.checked = r.value === st; });
+    var memo = memoOf(current);
+    if ($('memo').value !== memo) $('memo').value = memo;
+    renderOrigin();
+    var historyBox = $('priorText');
+    historyBox.replaceChildren();
+    for (var round of rounds.slice().reverse()) {
+      for (var entry of round.items.filter(item => canonical(item.id) === current.id)) {
+        historyBox.appendChild(el('h4','', round.round + '차 · ' + entry.title + ' · ' + entry.reviewStage));
+        if (entry.memo.trim()) historyBox.appendChild(el('blockquote','',entry.memo));
+        historyBox.appendChild(el('p','',entry.response));
+      }
+    }
+    var info = $('info');
+    info.textContent = '';
+    [['배치', current.placement], ['확인 범위', current.verification], ['출처', current.source], ['검토 묶음', current.group]].forEach(function (p) {
+      var d = el('div');
+      d.appendChild(el('dt', '', p[0]));
+      d.appendChild(el('dd', '', p[1] || '기재 없음'));
+      info.appendChild(d);
+    });
+    setLink($('openLink'), productLink(current));
+    if (current.link) $('openLink').textContent = linkLabel(current);
+  }
+
+  /* 상세 대화상자 */
+  var dlg = $('dlg');
+  var opener = null;
+  function openDialog(c, restoreFromAlerts = false) {
+    if (c.id === 'grade' || c.id === 'referrals') return;
+    const sourceCard=c.id;
+    if (!dlg.open) opener = document.activeElement;
+    var previousCard = dlg.open ? dlg.dataset.cardId : null;
+    $('dlgTitle').textContent = c.id === 'profile' ? '알림' : c.title;
+    var b = $('dlgBody');
+    b.textContent = '';
+    var custom = moduleElement('details',c) || window.AnubisPreview?.details(c);
+    if (custom) {
+      custom.classList.add('product-card');
+      b.appendChild(window.AnubisDetailDesign.apply(custom,c.id === 'profile' ? 'alerts' : c.id));
+    }
+    if (!custom && c.summary) b.appendChild(el('p', 'summary', c.summary));
+    var actual = raw.details && raw.details[c.id];
+    if (!custom && actual) {
+      b.appendChild(el('h3', 'subhead', actual.title));
+      b.appendChild(rowsNode(actual));
+    }
+    if (!custom && c.detail.length) {
+      var ul = el('ul', 'dlg-list');
+      c.detail.forEach(function (d) { ul.appendChild(el('li', '', d)); });
+      b.appendChild(ul);
+    } else if (!custom && c.rows.length) {
+      b.appendChild(rowsNode(c));
+    } else if (!custom) {
+      b.appendChild(el('p', 'summary', '상세 내용 없음'));
+    }
+
+    const fromAlerts = c.id !== 'profile' && (previousCard === 'profile' || restoreFromAlerts);
+    dlg.dataset.fromAlerts = String(fromAlerts);
+    if (fromAlerts) {
+      var back = el('button','btn','알림으로 돌아가기');
+      back.type='button';
+      back.onclick=() => openDialog(byId.get('profile'));
+      b.appendChild(back);
+    }
+    if (c.id === 'voting' && window.AnubisCurrentRead) {
+      var live = el('details','live-check');
+      live.append(el('summary','','연결 지갑 현재 값 조회'),window.AnubisCurrentRead.build(c));
+      b.appendChild(live);
+    }
+    if (c.id === 'profile') {
+      if (window.AnubisPreview) b.appendChild(AnubisPreview.nicknameSetting());
+    }
+    if (c.source && !['team','member-activity','team-reward','grade','power','ve-lock'].includes(c.id)) b.appendChild(el('p','dlg-src',c.source));
+    dlg.dataset.cardId=c.id;dlg.dataset.sourceCard=sourceCard;
+    setLink($('dlgLink'), productLink(c));
+    if (c.link) $('dlgLink').textContent=linkLabel(c);
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute('open', '');
+    dlg.scrollTop = 0;
+    $('dlgClose').focus({ preventScroll: true });
+  }
+  window.addEventListener('anubis-card-detail', function (event) {
+    if (event.detail === 'lookup') { location.assign('팀원-업무시안.html?action=lookup'); return; }
+    var card = byId.get(canonical(event.detail));
+    if (card) openDialog(card);
+  });
+  function closeDialog() {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+    if (opener && opener.isConnected) opener.focus();
+  }
+  $('dlgClose').addEventListener('click', closeDialog);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
+
+  /* 내보내기 */
+  $('exportBtn').addEventListener('click', function () {
+    var items = cards.filter(changed).map(function (c) {
+      return {
+        id: c.id, title: c.title,
+        originalStage: c.rawStage, reviewStage: stageOf(c),
+        memo: memoOf(c), updatedAt: records.get(c.id).updatedAt
+      };
+    });
+    if (!items.length) return;
+    var now = new Date();
+    var day = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var data = { round: raw.round, basis: str(raw.basis), exportedAt: now.toISOString(), count: items.length, items: items };
+    var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    var a = el('a');
+    a.href = url;
+    a.download = '카드검토_' + day + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  });
+
+  function renderAll() {
+    renderList();
+    renderNav();
+    renderStage();
+    renderReview();
+    keepVisible();
+  }
+
+  /* 시작 */
+  try {
+    for (var version = reviewRound; store && version >= 2; version--) {
+      var savedLocale = store.getItem('ailgns-review:r' + version + ':locale');
+      if (['ko','en','ja','zh'].includes(savedLocale)) { timeline.value = savedLocale; break; }
+    }
+  } catch (_) {}
+  timeline.onchange = function () {
+    try { if(store) store.setItem(PREFIX+'locale',timeline.value); } catch (_) {}
+    showBasis();
+    var openId = dlg.open && dlg.dataset.cardId;
+    renderStage(); renderReview();
+    if (openId && byId.has(openId)) openDialog(byId.get(openId));
+  };
+  function showBasis() {
+    $('activityBasis').textContent = '하루 활동 집계  ' + formatTime('2026-11-29T16:00:00Z') + ' ~ ' + formatTime('2026-11-30T16:00:00Z');
+    if (loaded && raw.basis) $('basis').textContent = '조회 기준  ' + raw.basis.split(' · ')[0] + ' · ' + formatTime('2026-12-01T12:15:39Z') + ' · 에포크 10';
+  }
+  showBasis();
+  function followAlias(id) {
+    if (id === 'lookup') location.replace('팀원-업무시안.html?action=lookup');
+    if ((id === 'personal-reward' || id === 'vote-participation' || id === 'rate') && current) openDialog(current);
+  }
+  var initialHash = location.hash.slice(1);
+  var startId = hashId() || canonical(new URLSearchParams(location.search).get('detail'));
+  var start = byId.get(startId) || cards[0] || null;
+  if (startId && cards.length && !byId.has(startId)) notices.push('없는 카드: ' + startId);
+  say(notices.join('\n'));
+  renderSave();
+  if (start) {
+    current = start;
+    lastId = start.id;
+    try { history.replaceState(history.state, '', '#' + encodeURIComponent(start.id)); }
+    catch (e) { location.hash = encodeURIComponent(start.id); }
+  }
+  renderAll();
+  window.addEventListener('pageshow', function (event) {
+    const state = history.state, navigation = performance.getEntriesByType('navigation')[0];
+    if (!event.persisted && navigation?.type !== 'back_forward') return;
+    if (!state?.kpiFocus?.startsWith('activity-org-')) return;
+    if (current?.id !== 'member-activity' && !state.epochFromAlerts) return;
+    if (!dlg.open || dlg.dataset.cardId !== 'member-activity') {
+      openDialog(byId.get('member-activity'), state.epochFromAlerts === true);
+      const host = document.querySelector('#stage .slot .product-card');
+      const trigger = host?.shadowRoot?.querySelector('button[aria-haspopup="dialog"]');
+      if (trigger) opener = trigger;
+    }
+    window.AnubisEpoch?.restoreActivity?.(dlg);
+  });
+  followAlias(initialHash);
+  if (current && canonical(new URLSearchParams(location.search).get('detail')) === current.id) openDialog(current);
+})();
+</script>
+</body>
+</html>

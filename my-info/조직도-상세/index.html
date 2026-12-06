@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiLGNS 내 정보 · 조직도 상세</title>
+<link rel="stylesheet" href="guide.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#19352b;font:16px/1.55 system-ui,sans-serif}main{max-width:840px;margin:36px auto 90px;padding:0 16px}header p,.muted,small{color:#53685e}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.055em}h2{font-size:22px;letter-spacing:-.04em}nav,.controls,.choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:22px 0 12px}button,select,input{font:inherit;color:inherit}button:not(#stage button),select,input[type=search]{border:1px solid #aabcb2;background:white;border-radius:8px;padding:8px 12px;min-height:44px}button{cursor:pointer}button:not(#stage button):hover{background:#e6f2ea}button:focus-visible,input:focus-visible,select:focus-visible,.node:focus{outline:3px solid #0867bc;outline-offset:3px}nav button:not(#stage button)[aria-pressed=true]{background:#19533d;color:white}section{padding:clamp(15px,3vw,28px);border:1px solid #cbd7cf;background:white;border-radius:14px;margin-bottom:20px}.controls{margin:16px 0}.controls label{display:flex;align-items:center;gap:6px;font-size:14px}.controls input[type=search]{width:125px}.list{list-style:none;padding:0;margin:0}.list li{border-top:1px solid #dce5df;padding:12px 2px;display:flex;align-items:center;justify-content:space-between;gap:8px}.list small,.node small{display:block}.list button{font-size:14px;flex-shrink:0}#org{background:#e7f2ea}.tree{display:flex;flex-direction:column;align-items:center;padding:12px}.node{position:relative;background:white;border:1px solid #b9cfc1;border-radius:8px;padding:10px 18px;text-align:center;min-width:180px}.node+.node{margin-top:20px}.node+.node:before{content:"";position:absolute;left:50%;width:2px;height:20px;background:#7a9b86;bottom:100%}.node[aria-current=true]{background:#174c37;color:white}.node[aria-current=true] small{color:#e2f5e8}.choices{justify-content:center}.return{margin-bottom:14px}.count{font-size:14px;color:#50685c}.list+button{margin-top:12px}[hidden]{display:none!important}
+#tree{height:clamp(300px,55vh,570px);overflow:auto;position:relative;overscroll-behavior:contain;border-radius:12px;--font-sans:system-ui,sans-serif;--font-numeric:ui-monospace,monospace;--fw-medium:500;--fw-semibold:600;--fw-bold:700;--vz:1}#stage{font-size:16px}#stage button{min-height:0}#org{min-width:0}#picked{font-size:14px;font-weight:650}.motion-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}.motion-bar p{margin:0}.motion-bar button{font-size:13px;white-space:nowrap}
+#stage .awk-card-hide{display:none!important}
+#tree.home-map{padding:0;height:clamp(310px,48vh,440px)}
+.map-wallet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #a9a5c4;border-radius:10px;background:#fffffff2;color:#27243d;box-shadow:0 2px 8px #342c5318;font:13px/1.25 system-ui}
+.map-wallet.root-wallet{border-color:#7865a4}
+.map-wallet.awk-sw-hit{outline:2px solid #674ca0;outline-offset:1px}
+.map-wallet .wallet-pick,.map-wallet .branch-toggle{background:transparent;color:inherit;border:0;padding:3px;font:inherit}
+.map-wallet .wallet-pick{font-weight:700}
+.map-wallet .branch-toggle{background:#eee9f8;border-radius:5px;padding:3px 6px;font-size:12px}
+.map-wallet .rank-label,.map-wallet .unit-label{font-size:11px;color:#56516b}
+.map-wallet strong{font-variant-numeric:tabular-nums;font-size:clamp(12px,2vw,17px)}
+#chart-details{margin-top:12px}#chart-details summary{cursor:pointer}
+</style><link rel="stylesheet" href="design-directions.css">
+<script>
+const designs={atlas:'라인 지도',signal:'Power 관제실',prism:'HELIX 프리즘'};
+const designParams=new URLSearchParams(location.search);
+const requestedDesign=designParams.get('design');
+const designPreview=designParams.size===1 && Object.hasOwn(designs,requestedDesign);
+document.documentElement.dataset.design=designPreview?requestedDesign:'atlas';
+</script>
+<div class="design-tools"><a href="디자인-비교.html">디자인 비교</a><label>시안 <select id="design-choice" aria-label="디자인 시안"><option value="atlas">A · 라인 지도</option><option value="signal">B · Power 관제실</option><option value="prism">C · HELIX 프리즘</option></select></label></div>
+<main><header class="app-head"><p>아누비스 가이드 <span>/</span> AiLGNS</p><h1>내 정보</h1><p class="account">0x4066…266F</p></header>
+<nav aria-label="출발 화면"></nav>
+<section id="source"><h2 id="sourceTitle" tabindex="-1"></h2><div class="controls" id="filters"></div><p class="count" id="count" role="status"></p><ul class="list" id="rows"></ul><button hidden id="more">10명 더 보기</button></section>
+<section id="org" aria-labelledby="orgTitle"><button hidden id="back" class="return"></button><h2 id="orgTitle">조직도</h2><p id="org-context" class="muted">블록 20,550,229 · 선택한 경로만 표시 · 미확인 수치는 —</p>
+<div class="trend-key" aria-label="증감률 색상 범례">전일 대비 <span>▲ 상승</span><span>▼ 하락</span><span>― 보합</span></div><div class="motion-bar"><p id="picked" role="status"></p><button type="button" id="flight" hidden>경로 다시 보기</button></div><div class="hx-scene" id="tree" tabindex="0" aria-label="가이드 조직도. 스크롤로 이동하고 지갑을 눌러 선택하세요."><div class="awk-sw-stage" id="stage"></div></div>
+<details id="chart-details" hidden><summary></summary><div></div></details></section></main><script src="line-snapshot.js"></script><script src="lines.js"></script><script src="sample.js"></script><script src="route-motion.js"></script><script src="activity-paths.js"></script><script src="kpi-link.js"></script><script src="wallet-card.js"></script><script src="guide.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const members=window.orgSample.nodes;
+const sample=window.orgSample.members;
+const events=window.orgSample.events;
+const legs=members.filter(n=>n.parentIdx===0);
+const short=a=>a.slice(0,6)+'…'+a.slice(-4).toUpperCase();
+const labels={lines:'조직도',rank:'승급 조건',team:'팀원',activity:'활동'};
+function leg(i){while(members[i].depth>1)i=members[i].parentIdx;return i}
+let tab='rank',limit=10,visit=null,activeKey=null;
+const visits=new Map();
+const nav=document.querySelector('nav');
+for(const [id,title] of Object.entries(labels)){
+ const button=document.createElement('button');button.textContent=title;button.dataset.tab=id;
+ button.onclick=()=>{if(visit){restore();history.replaceState(null,'')}show(id)};nav.append(button);
+}
+function select(id,title,options){
+ return '<label>'+title+' <select id="'+id+'">'+options.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>';
+}
+function show(id){
+ tab=id;limit=10;el('sourceTitle').textContent=labels[id];
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.tab===id));
+ el('source').hidden=id==='lines';el('org').hidden=false;
+ if(id==='lines'){window.showLineGraph();return}
+ window.paintOrg(0,false);
+ const filters=el('filters');
+ const options=[['all','전체'],...legs.map(n=>[String(n.idx),short(n.addr)])];
+ if(id==='rank')filters.innerHTML=select('group','직속 라인',options)+'<small>Day 64 공식 평가 P3 · 라인별 승급 기여 순위 미확인</small>';
+ if(id==='team')filters.innerHTML=select('group','팀',options)+select('sort','정렬',[['near','가까운 순'],['power','활성 Power 높은 순']])+'<label><input id="active" type="checkbox">활성 Power 없는 지갑 제외</label><label>검색 <input type="search" id="query" placeholder="지갑 주소"></label>';
+ if(id==='activity')filters.innerHTML=select('group','팀',options)+select('kind','활동 유형',[['dai','DAI 진입'],['burn','LGNS 소각']])+'<small>에포크 10 · Day 64 · DAI 진입 14건 중 팀별 1건</small>';
+ filters.oninput=()=>{limit=10;draw()};draw();
+}
+function data(){
+ const group=el('group').value;
+ const included=i=>group==='all'||leg(i)===Number(group);
+ if(tab==='rank')return legs.filter(n=>included(n.idx)).map(m=>({m,k:'line-'+m.idx,detail:'직속 지갑 · 등록 회원 활동이 확인된 라인'}));
+ if(tab==='activity')return events.filter(e=>el('kind').value==='dai'&&included(e.idx)).map(e=>({m:members[e.idx],k:'event-'+e.idx,detail:new Date(e.time*1000).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' KST · '+e.dai.toLocaleString('ko-KR',{maximumFractionDigits:4})+' DAI 진입'}));
+ const q=el('query').value.trim().toLowerCase();
+ const rows=sample.map(i=>members[i]).filter(m=>included(m.idx)&&m.addr.includes(q)&&(!el('active').checked||m.hpw>0));
+ rows.sort((a,b)=>el('sort').value==='power'?b.hpw-a.hpw:a.depth-b.depth);
+ return rows.map(m=>({m,k:'member-'+m.idx,detail:m.depth+'단계 · '+m.hpw.toLocaleString('ko-KR',{maximumFractionDigits:4})+' Power'}));
+}
+function draw(){
+ const items=data(),shown=tab==='team'?items.slice(0,limit):items;
+ el('count').textContent=items.length?(tab==='team'?'선택 표본 ':'')+shown.length+' / '+items.length+(tab==='team'?'명':'건'):'조건에 맞는 결과가 없습니다.';
+ el('more').hidden=shown.length===items.length;
+ el('rows').replaceChildren();
+ for(const {m,k,detail} of shown){
+  const li=document.createElement('li'),b=document.createElement('button');
+  li.innerHTML='<div><strong>'+short(m.addr)+'</strong> <small>'+detail+'</small></div>';
+  b.id=k;b.dataset.addr=m.addr;b.textContent='조직도에서 보기';b.setAttribute('aria-label',short(m.addr)+' '+detail+' 조직도에서 보기');
+  b.onclick=()=>openOrg(k,m.idx);li.append(b);el('rows').append(li);
+ }
+}
+el('more').onclick=()=>{limit+=10;draw()};
+function paint(id,focus=false){
+ if(focus)el('org').scrollIntoView({block:'start'});
+ window.paintOrg(id,focus);
+}
+function capture(){
+ return {tab,limit,fields:[...el('filters').querySelectorAll('select,input')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value])};
+}
+function resetSource(s){
+ show(s.tab);if(s.tab==="lines")return;limit=s.limit;
+ for(const [id,value] of s.fields){const input=el(id);if(input.type==='checkbox')input.checked=value;else input.value=value}
+ draw();
+}
+function openOrg(row,id){
+ const key='v'+(++serial);
+ const state={...capture(),row,id,y:window.scrollY};visits.set(key,state);
+ if(visit)history.replaceState({key},'');else history.pushState({key},'');
+ enter(key);
+}
+let serial=0;
+function enter(key){
+ visit=visits.get(key);activeKey=key;el('org').hidden=false;
+ el('back').hidden=false;el('back').textContent='← '+({lines:'상위 팀',rank:'승급 조건',team:'팀원 목록',activity:'활동'}[visit.tab])+'으로 돌아가기';
+ paint(visit.id,true);
+}
+function restore(){
+ if(!visit)return;
+ const s=visit;visit=null;activeKey=null;
+ el('back').hidden=true;paint(0);resetSource(s);
+ window.scrollTo(0,s.y);(el(s.row)||el('sourceTitle')).focus({preventScroll:true});
+}
+el('back').onclick=()=>history.back();
+window.addEventListener('popstate',e=>{if(e.state?.key&&visits.has(e.state.key)){resetSource(visits.get(e.state.key));enter(e.state.key)}else restore()});
+history.scrollRestoration='manual';
+async function openKpiLink(){
+ const query=new URLSearchParams(location.hash.slice(1));
+ nav.hidden=true;el('source').hidden=true;el('tree').hidden=true;el('flight').hidden=true;
+ el('picked').textContent='선택 항목 확인 중…';
+ el('back').textContent='← 출발 화면으로 돌아가기';
+ el('back').hidden=history.length<=1;
+ const kind=query.get('kind'),ref=query.get('ref');
+ const valid=location.search==='' && [...query].length===3 && query.get('from')==='activity' &&
+   ['wallet','team'].includes(kind) && /^[a-f0-9]{64}$/.test(ref||'');
+ const candidates=kind==='team'?legs:sample.map(i=>members[i]);
+ let target;
+ if(valid){
+   for(const node of candidates){
+     if(await OrgKpiLink.key(node.addr)===ref){target=node;break}
+   }
+ }
+ if(!target&&valid&&kind==='wallet'){
+   const path=await OrgKpiLink.readActivityPath(ref);
+   if(path)target=window.loadActivityRoute(path);
+ }
+ if(!target){el('picked').textContent='이 항목을 현재 검토 범위에서 표시할 수 없습니다.';return}
+ const alias=OrgKpiLink.aliasFor(kind,ref);
+ window.orgKpiLabel={addr:target.addr,alias};
+ el('orgTitle').textContent=kind==='team'?'선택한 팀의 조직도':'선택한 지갑의 조직도';
+ el('tree').hidden=false;paint(target.idx,true);
+}
+const designChoice=el('design-choice');
+designChoice.value=document.documentElement.dataset.design;
+designChoice.onchange=()=>{
+ document.documentElement.dataset.design=designChoice.value;
+ window.refreshOrgAppearance();
+};
+if(location.hash||(location.search&&!designPreview)){
+ openKpiLink().catch(()=>{el('tree').hidden=true;el('picked').textContent='선택 항목을 확인할 수 없습니다.'});
+ window.addEventListener('hashchange',()=>location.reload());
+}else {history.replaceState(null,'');show('lines')}
+</script></html>

@@ -720,7 +720,7 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 </script>
 <header class="hd"><div class="wrap">
   <a class="brand" href="https://anubisguide.com/#/Home"><img src="https://anubisguide.com/assets/splash/logo.webp" alt=""><b>아누비스 가이드</b><i aria-hidden="true"></i></a>
-  <nav class="tabs" aria-label="주 메뉴"><a href="#" aria-current="page">홈</a><a href="https://anubisguide.com/#/prices">시세</a><a href="https://anubisguide.com/#/%EC%9E%90%EB%A3%8C%EC%8B%A4">자료실</a><a href="https://anubisguide.com/#/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0">커뮤니티</a><a href="https://anubisguide.com/#/My-Page">내 정보</a></nav>
+  <nav class="tabs" aria-label="주 메뉴"><a href="#" aria-current="page">홈</a><a href="prices/">시세</a><a href="library/">자료실</a><a href="community/">커뮤니티</a><a href="my-info/">내 정보</a></nav>
   <div class="util">
     <a class="pill line" href="#">지갑 연결</a>
     <button class="ib" aria-label="검색" id="ic-search"></button>
@@ -747,7 +747,9 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 (function(){
 const D = window.AG_DATA, F = window.AG_FRONT, P = window.AG_POP;
 const SITE = 'https://anubisguide.com/#/';
-const href = r => SITE + encodeURI(r);
+// 팀 공유 시안(2026-12-07): 네 화면은 운영 사이트 대신 같은 시안 사이트의 리뉴얼 시안으로 보낸다.
+const DRAFT = [['prices','prices/'],['시세','prices/'],['자료실','library/'],['교육실','library/'],['커뮤니티','community/'],['My-Page','my-info/']];
+const href = r => { const d = DRAFT.find(([k]) => r === k || r.startsWith(k + '/')); return d ? d[1] : SITE + encodeURI(r); };
 const post = (board, id) => href(board) + '/' + id;
 const asset = p => `https://assets.anubisguide.com/${p}?v=2`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -769,7 +771,7 @@ const I = {
 document.getElementById('ic-search').innerHTML = I.search;
 document.getElementById('ic-menu').innerHTML = I.menu;
 document.getElementById('tk').innerHTML = `<span class="live">LIVE</span>` + D.ticker.map(t =>
-  `<a class="tki" href="${SITE}prices"><span class="n"><span class="c">${t.chain}</span><span class="s">${t.sym}</span></span><span class="v">${t.v}<small>DAI</small></span><span class="p ${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></a>`).join('');
+  `<a class="tki" href="${href('prices')}"><span class="n"><span class="c">${t.chain}</span><span class="s">${t.sym}</span></span><span class="v">${t.v}<small>DAI</small></span><span class="p ${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></a>`).join('');
 
 const cover = (p, alt='') => `<div class="cov"><img src="${asset(p)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`;
 const NOTICE='커뮤니티/공지사항', MEET='자료실/글로벌회의', COL='커뮤니티/편집장칼럼', DEEP='자료실/심화자료';
@@ -809,23 +811,23 @@ document.body.classList.add(sk);
 const orbImg = sk==='s2' ? '<img class="s3d" src="sym3d/still.webp" data-loop="sym3d/loop.webp" alt="" width="280" height="280">' : '<img src="sym/ag-symbol.svg" alt="">';
 const hero = `<section class="hero"><div class="orb" aria-hidden="true"><i></i><i></i>${orbImg}</div><div class="lw" style="position:absolute;inset:0;max-width:1120px">${tiles}</div><div class="mh" id="mh"></div><div class="in">
   ${HL[hk][2]?`<p class="tagline">${HL[hk][2]}</p>`:''}<h1>${HL[hk][1]}</h1>
-  <div class="cta"><a class="sec" href="${href('자료실')}">자료실 둘러보기</a><a class="pri" href="${SITE}My-Page">온체인 조회하기 ${I.arrow}</a></div>
+  <div class="cta"><a class="sec" href="${href('자료실')}">자료실 둘러보기</a><a class="pri" href="${href('My-Page')}">온체인 조회하기 ${I.arrow}</a></div>
 </div></section>`;
 
-const marks = `<section class="marks"><small>아누비스 생태계 시세 · ${D.asOf}</small><div class="row">${tk.map(t=>`<a href="${SITE}prices"><span class="sy"><img src="sym/${{AiLGNS:'ailgns',LGNS:'lgns',gLGNS:'glgns',A:'a'}[t.sym]}.webp" alt="">${t.chain==='폴리곤'?'<img class="ch" src="sym/polygon.webp" alt="폴리곤">':''}</span><b>${t.sym}</b><span>${t.v} <span class="${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></span></a>`).join('')}</div></section>`;
+const marks = `<section class="marks"><small>아누비스 생태계 시세 · ${D.asOf}</small><div class="row">${tk.map(t=>`<a href="${href('prices')}"><span class="sy"><img src="sym/${{AiLGNS:'ailgns',LGNS:'lgns',gLGNS:'glgns',A:'a'}[t.sym]}.webp" alt="">${t.chain==='폴리곤'?'<img class="ch" src="sym/polygon.webp" alt="폴리곤">':''}</span><b>${t.sym}</b><span>${t.v} <span class="${t.ch[0]==='-'?'dn':'up'}">${t.ch}</span></span></a>`).join('')}</div></section>`;
 
 const LOGO = 'https://anubisguide.com/assets/splash/logo.webp';
 const LN = qv.get('l')==='en' ? 'en' : 'ko';
 const GD = LN==='en' ? 'guide/en/' : 'guide/';
 const GUIDE = LN==='en' ? [
   ['guide/home.jpg','New home (draft)','Front-page draft · Korean only','front.html','새 시안 · 한국어만',LOGO,''],
-  [GD+'prices.jpg','Prices','Exchange rates · LGNS price · Rates · Calculator',SITE+'prices','',LOGO,''],
+  [GD+'prices.jpg','Prices','Exchange rates · LGNS price · Rates · Calculator',href('prices'),'',LOGO,''],
   [GD+'onchain.jpg','Ecosystem on-chain assets','Polygon and Anubis chain totals',href('dashboard'),'',LOGO,''],
   [GD+'library.jpg','Library','Global Meetings · Originals · Advanced · Beginner',href('자료실'),'',LOGO,''],
   [GD+'community.jpg','Community','Notices · Zoom class schedule · Columns',href('커뮤니티'),'',LOGO,''],
   [GD+'helix.jpg','HELIX Whitepaper, Made Easy','Independent explanation by Anubis Guide',href(wp.route),'','sym/helix.png','']] : [
   ['guide/home.jpg','바뀔 홈 화면','1면 편집형 시안 · 로컬','front.html','새 시안',LOGO,''],
-  [GD+'prices.jpg','시세','환율 · LGNS 시세 · 이율 · 통합 계산기',SITE+'prices','',LOGO,''],
+  [GD+'prices.jpg','시세','환율 · LGNS 시세 · 이율 · 통합 계산기',href('prices'),'',LOGO,''],
   [GD+'onchain.jpg','생태계 온체인 자산','폴리곤·아누비스 체인 자산 합계',href('dashboard'),'',LOGO,''],
   [GD+'library.jpg','자료실','글로벌 회의 · 자체 제작 영상 · 심화·초보 자료',href('자료실'),'',LOGO,''],
   [GD+'community.jpg','커뮤니티','공지사항 · 줌 강의 일정 · 칼럼',href('커뮤니티'),'',LOGO,''],
@@ -869,7 +871,7 @@ const SVC = [
    ds:T('LGNS·HELIX 시세와 이율을 한곳에서 보고, 통합 계산기로 계산합니다.','LGNS and HELIX prices and rates in one place, with an all-in-one calculator.'),
    ch:[T('LGNS 시세','LGNS price'),'HELIX',T('이율','Rates'),T('통합 계산기','Calculator'),T('시장 지수','Market index')],
    live:svTk.map(x=>`${x.sym} <b>${x.v}</b> DAI`).join(' · ')+` <small>${D.asOf}</small>`,
-   go:[T('시세 열기','Open prices'),SITE+'prices'],dg:DG.price},
+   go:[T('시세 열기','Open prices'),href('prices')],dg:DG.price},
   {c:'pu',k:T('자산 확인','ASSETS'),t:T('여러 지갑을 한 화면에서 본다','See several wallets on one screen'),
    ds:T('표시 지갑을 등록해 두면 지갑마다 따로 들어가지 않고 한 화면에 모아 봅니다. 생태계 전체 자산 현황도 함께.','Register display wallets and see them together, plus the whole-ecosystem asset view.'),
    ch:[T('표시 지갑 관리','Display wallets'),T('생태계 전체 자산 현황','Ecosystem assets'),T('온체인 자산','On-chain assets'),T('오늘의 리포트','Today’s report')],
@@ -940,7 +942,7 @@ const ST = {};
 
 
 ST.price = {c:'#9BE356', ic:'<path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/>',
-  k:T('시세와 계산','PRICES & MATH'), t:T('시세를 보고 바로 계산한다','Check prices, then calculate'), go:[T('시세 열기','Open prices'),()=>SITE+'prices'],
+  k:T('시세와 계산','PRICES & MATH'), t:T('시세를 보고 바로 계산한다','Check prices, then calculate'), go:[T('시세 열기','Open prices'),()=>href('prices')],
   pl:()=>`AiLGNS ${fmtP('AiLGNS',PR.tokens[0].price)} DAI`,
   src:()=>`${PR.asOf} · ${T('곡선은 시간봉 종가 24개를 직선으로 이음 · 세로 범위는 24시간 최저~최고 · 마지막 점은 15시 봉 종가라 판의 현재가와 다를 수 있음','24 hourly closes, straight segments')}`,
   TL:{ring:[0,.6], link:[.55,.35], plate:[.75,.65], curve:[2.0,1.8]},
@@ -1252,7 +1254,7 @@ document.getElementById('sf').innerHTML = `<div class="lw"><div class="sf-top">
   <nav aria-label="공식 채널"><h3>공식 채널</h3><ul>${XA.map(([t,h])=>L(`<span class="x">X</span>${t}`,'https://x.com/'+h,1)).join('')}</ul></nav>
 </div><div class="sf-bot"><span>© 2026 아누비스 가이드</span></div></div>`;
 document.getElementById('foot').textContent = `Claude 별도 시안 · libraries.dev 홈 구조를 아누비스 가이드 재료로 옮김 — 바탕색·카드 투명도는 「내 정보」 탭 실측(로컬 앱 12.06, 별 하늘은 뺌), 시세 ${D.asOf}, 게시글·조회 수는 운영 공개 게시판 12.06 읽기, 생태계 앱 아이콘은 정본 심볼, 아누비스 체인 장면은 anubischain.ai 12.06 촬영.`;
-document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.chart,SITE+'prices'],['자료실',I.book,href('자료실')],['커뮤니티',I.chat,href('커뮤니티')],['내 정보',I.user,SITE+'My-Page']]
+document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.chart,href('prices')],['자료실',I.book,href('자료실')],['커뮤니티',I.chat,href('커뮤니티')],['내 정보',I.user,href('My-Page')]]
   .map(([t,ic,h,on])=>`<a href="${h}"${on?' aria-current="page"':''}>${ic}${t}</a>`).join('') + '<span class="pill" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>';
 (()=>{ const tb=document.getElementById('mtab'), links=[...tb.querySelectorAll('a')], dot=tb.querySelector('.dot'), pill=tb.querySelector('.pill');
   const cur=Math.max(0,links.findIndex(a=>a.getAttribute('aria-current')==='page'));

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>회원 화면 비교 · AiLGNS 내 정보</title>
+<style>
+:root{color-scheme:dark;--page:#080f0b;--card:#0e1912;--line:#29382d;--fg:#f1f5ef;--sub:#a9b7ac;--accent:#9be356;--wash:#192c1c}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--page:#f6f8f4;--card:white;--line:#d1dccf;--fg:#19261a;--sub:#4d6050;--accent:#3f6f23;--wash:#eaf2e5}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:890px;margin:auto;padding:32px 24px 64px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.05em}h2{font-size:18px;letter-spacing:-.03em}h3{font-size:15px}a{color:var(--accent);text-underline-offset:3px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin:18px 0 12px}header small,.note,p,.row span{color:var(--sub)}.note{font-size:13px}
+nav{display:flex;gap:6px;margin-top:24px;border-bottom:1px solid var(--line)}nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--sub);min-height:44px;font:inherit;font-weight:650;padding:6px 15px;cursor:pointer}
+nav button[aria-pressed=true]{color:var(--fg);border-color:var(--accent)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.intro{padding:20px 0 14px}.intro p{margin-top:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.group{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}.group>h2{padding-bottom:8px}.row{padding:9px 0;border-top:1px solid var(--line)}.row span{display:block;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none;font-size:14px;font-weight:600}.actions a:hover{background:var(--wash)}[hidden]{display:none!important}
+@media(max-width:600px){main{padding:16px 14px 34px}.grid{grid-template-columns:1fr}.group{padding:14px}header{flex-wrap:wrap;gap:2px}.intro{padding:14px 0 10px}}
+</style>
+</head><body><main>
+<a href="../AiLGNS-내정보-전체시안.html?layout=walletdesk">← 내 정보 시안</a>
+<header><h1>회원 화면 비교</h1><small>권한 설계 시안</small></header>
+<p class="note">아래 선택은 화면 검토용입니다. 실제 회원 자격과 데이터 접근 권한은 바뀌지 않습니다.</p>
+<nav aria-label="검토할 회원 권한"><button type="button" data-view="supporter" aria-controls="supporter" aria-pressed="true">일반 후원회원</button><button type="button" data-view="verified" aria-controls="verified" aria-pressed="false">오프라인 인증 리더</button></nav>
+<section id="supporter" aria-labelledby="supporter-title">
+<div class="intro"><h2 id="supporter-title">내 지갑과 팀 요약</h2><p>연결한 지갑의 상태를 보고, 이용권을 선물하거나 내 추천 링크로 초대합니다.</p></div>
+<div class="grid">
+<section class="group"><h2>내 정보</h2><div class="row"><h3>내 지갑 활동</h3><span>Power, 잔액, 투표, LP와 게이지 예치 내역</span></div><div class="row"><h3>승급 조건과 팀 보상</h3><span>내 공식 평가 회차와 내 지갑에 배정된 보상</span></div><div class="row"><h3>팀원과 조직도</h3><span>내가 열람할 수 있는 조직도의 범위와 팀 집계</span></div></section>
+<section class="group"><h2>회원 기능</h2><div class="row"><h3>초대와 이용권 선물</h3><span>선물을 받아도 수신자의 지갑 활동을 열람할 권한은 생기지 않습니다.</span><div class="actions"><a href="../초대-상세/helix.html">초대하기</a><a href="../초대-상세/gift.html">이용권 선물</a></div></div><div class="row"><h3>공개 랭킹 · 제안</h3><span>참여를 선택한 회원의 공개 닉네임과 순위만 표시합니다. 무지개 닉네임은 외형 옵션입니다.</span></div></section>
+</div></section>
+<section id="verified" aria-labelledby="verified-title" hidden>
+<div class="intro"><h2 id="verified-title">인증받은 담당 팀</h2><p>오프라인에서 확인한 담당 조직·기능·만료일에 따라 열람 범위가 달라집니다.</p></div>
+<div class="grid">
+<section class="group"><h2>활동 보고</h2><div class="row"><h3>회원별 활동 기록</h3><span>활동 공유가 허용된 등록 회원의 매수·매도, 터보, 본드, 투표·유동성 활동을 기간별로 봅니다.</span></div><div class="row"><h3>팀별 결산</h3><span>담당 팀의 신규 레퍼럴과 Power 변화를 같은 에포크 기준으로 비교합니다.</span></div><div class="row"><h3>참여도</h3><span>최근 활동일과 활동 일수를 함께 표시합니다. 수집 공백은 별도로 표시합니다.</span></div></section>
+<section class="group"><h2>조직 관리</h2><div class="row"><h3>승급·유지 조건</h3><span>팀원이 어느 조건을 채웠는지 확인하고 지원 대상을 검토합니다.</span></div><div class="row"><h3>팀원 연결과 지원</h3><span>승인된 담당 구간 안에서 추천 위치와 실적을 확인합니다. 실제 팀장과 추천 경로는 각각 기록합니다.</span></div><div class="actions"><a href="조직관리.html">조직 관리 시안 열기</a></div></section>
+</div></section>
+</main><script>
+const choices=[...document.querySelectorAll('button[data-view]')];
+function selectView(id){
+  for(const choice of choices){
+    const selected=choice.dataset.view===id;
+    document.getElementById(choice.dataset.view).hidden=!selected;
+    choice.setAttribute('aria-pressed',String(selected));
+  }
+}
+for(const choice of choices)choice.addEventListener('click',()=>selectView(choice.dataset.view));
+</script></body></html>

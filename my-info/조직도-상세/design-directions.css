@@ -1,0 +1,75 @@
+/* Shared graph geometry is owned by layoutOrg; each treatment uses the same data. */
+:root{--paper:#f5f3e9;--panel:#fffef8;--ink:#202e24;--muted:#536454;--line:#bec6b7;--brand:#18533e;--selected:#fafbf4;--canvas:#e9ecde;--wire:#52705c;--badge:#dce9d6;--node:#fffff7;--node-ink:#203b2c;--root:#164631;--root-ink:#f1f4d7;--num:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:light}
+:root[data-design=signal]{--paper:#0c1318;--panel:#152127;--ink:#ecf5ed;--muted:#a9b9bb;--line:#41545a;--brand:#cefa7a;--selected:#111c13;--canvas:#101a1f;--wire:#84af78;--badge:#2b3c38;--node:#1e2c30;--node-ink:#e3f2e9;--root:#273529;--root-ink:#ecffd9;color-scheme:dark}
+:root[data-design=prism]{--paper:#171528;--panel:#27233e;--ink:#faf7ff;--muted:#c9bddf;--line:#605474;--brand:#e1c5ff;--selected:#2e1e48;--canvas:#2b2847;--wire:#e9caff;--badge:#43314e;--node:#f6effe;--node-ink:#2b1740;--root:#382a52;--root-ink:#fff4ff;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1120px;margin:24px auto 54px;padding:0 clamp(14px,3vw,44px)}
+.design-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px max(calc((100vw - 1040px)/2),16px);background:var(--panel);border-bottom:1px solid var(--line);font-size:13px}
+.design-tools a{color:var(--brand);font-weight:650;text-underline-offset:4px}.design-tools label{display:flex;align-items:center;gap:8px;color:var(--muted)}.design-tools select{padding:3px 6px;min-height:31px;font-size:13px}
+.app-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.app-head>p:first-child{width:100%;font-weight:650;font-size:13px;letter-spacing:.025em;margin:0}.app-head p span{opacity:.5;margin:0 5px}
+.app-head p,.muted,small,.count{color:var(--muted)}.app-head h1{margin:0;line-height:1.15}.account{font:13px var(--num);margin:0}
+section,#org{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:clamp(14px,2vw,26px);border-radius:14px}
+#orgTitle,#sourceTitle{font-size:clamp(23px,3.4vw,38px);letter-spacing:-.055em;line-height:1.12}
+#org-context{font-size:13px;margin:0}#picked{color:var(--muted);font-weight:500;margin:0}.motion-bar{min-height:40px}
+button:not(#stage button),select,input[type=search]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+button:not(#stage button):hover{background:var(--badge)}nav button:not(#stage button)[aria-pressed=true]{background:var(--brand);color:var(--selected)}
+#tree,#tree.home-map{background-color:var(--canvas);--sw-line:var(--wire);--border-strong:var(--wire);--font-sans:inherit;--fw-bold:700;border:1px solid var(--line)}
+#tree.home-map{height:clamp(410px,56vh,530px);padding:0}
+#stage .map-wallet{position:relative;overflow:hidden;background:var(--node);color:var(--node-ink);border-color:var(--line);padding:9px 12px;gap:3px;box-shadow:none}
+#stage .map-wallet.root-wallet{background:var(--root);color:var(--root-ink)}
+#stage .map-wallet.awk-sw-hit{outline:2px solid var(--brand);outline-offset:2px}
+.map-wallet .rank-label,.map-wallet .unit-label{color:inherit;opacity:.82}
+#stage .map-wallet .wallet-pick{color:inherit;font:bold 16px var(--num);white-space:nowrap;padding:3px 1px}
+#stage .map-wallet .branch-toggle{background:transparent;color:inherit;border:1px solid currentColor;margin-top:auto;min-height:26px}
+#stage .map-wallet strong{font:600 clamp(15px,2vw,25px)/1.15 var(--num);letter-spacing:-.07em;white-space:nowrap}
+#stage .map-wallet .unit-label{font-size:11px}.share-meter{display:none}
+#stage .awk-sw-card:not(.map-wallet){background:var(--node);--text-primary:var(--node-ink);--text-strong:var(--node-ink);--text-muted:var(--node-ink);--text-secondary:var(--node-ink);--text-accent:var(--node-ink)}
+#chart-details{color:var(--ink)}#chart-details summary{padding:8px 0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+[data-design=atlas] #tree{background-image:radial-gradient(#bdc8b8 .8px,transparent 1px);background-size:12px 12px}
+[data-design=atlas] .app-head h1,[data-design=atlas] #orgTitle{font-family:"Nanum Myeongjo","AppleMyungjo",Georgia,serif}
+[data-design=atlas] #stage .map-wallet{border-radius:4px;align-items:flex-start;border-top:3px solid #68866a;box-shadow:2px 3px 0 #233e2c14}
+[data-design=atlas] .map-wallet .rank-label{font-size:11px;letter-spacing:.06em}
+[data-design=atlas] #stage .map-wallet .wallet-pick{margin-top:2px}
+@media(min-width:850px){[data-design=atlas] main{display:grid;grid-template-columns:165px minmax(0,1fr);column-gap:32px;align-items:start}
+[data-design=atlas] .app-head{grid-column:1;grid-row:1;display:block}[data-design=atlas] .app-head h1{margin:14px 0 8px}
+[data-design=atlas] nav{grid-column:1;grid-row:2;display:grid;margin:8px 0;gap:4px}
+[data-design=atlas] nav button{text-align:left;border:0;border-radius:3px}
+[data-design=atlas] #org{grid-column:2;grid-row:1 / span 3}[data-design=atlas] main:has(#source:not([hidden])) #source{grid-column:2;grid-row:1 / span 2}[data-design=atlas] main:has(#source:not([hidden])) #org{grid-row:3}}
+[data-design=signal] .app-head{border-bottom:1px solid var(--line);padding-bottom:14px}
+[data-design=signal] nav{margin:10px 0 16px;gap:0}[data-design=signal] nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent}
+[data-design=signal] nav button:not(#stage button)[aria-pressed=true]{background:transparent;color:var(--brand);border-bottom-color:var(--brand)}
+[data-design=signal] section,[data-design=signal] #org{border-radius:3px}
+[data-design=signal] #tree{border-radius:2px;background-image:linear-gradient(#78959b12 1px,transparent 1px),linear-gradient(90deg,#78959b12 1px,transparent 1px);background-size:24px 24px}
+[data-design=signal] #stage .map-wallet{align-items:stretch;border-radius:2px;border-left:3px solid #94bf90}
+[data-design=signal] #stage .map-wallet strong{color:#cefa7a;order:2}
+[data-design=signal] #stage .map-wallet .wallet-pick{text-align:left;order:1}
+[data-design=signal] .map-wallet .unit-label{order:3}
+[data-design=signal] .share-meter{display:block;order:4;position:relative;background:#374747;height:3px;margin:5px 29px 3px 0}.share-meter i{display:block;height:100%;background:#abd779}.share-meter span{position:absolute;left:calc(100% + 3px);top:-5px;font:10px var(--num)}
+[data-design=signal] #stage .branch-toggle{order:5;align-self:flex-start;border:0;border-radius:0;padding-left:0}
+[data-design=prism] body{background:radial-gradient(ellipse at 78% 5%,#483654 0,transparent 55%),#171528}
+[data-design=prism] .app-head{justify-content:center;text-align:center}[data-design=prism] nav{justify-content:center}
+[data-design=prism] nav button{border-radius:20px}
+[data-design=prism] #org{border:0;padding-inline:0;background:none}
+[data-design=prism] #orgTitle,[data-design=prism] #org-context,[data-design=prism] .motion-bar{padding-inline:12px}
+[data-design=prism] #tree{border-radius:18px;background-image:linear-gradient(118deg,transparent 21%,#d8bcff18 21.2%,transparent 47%),linear-gradient(42deg,#27263a 12%,#615486 53%,#49324e 82%,#272539)}
+[data-design=prism] #stage .map-wallet{border:1px solid #ffffff88;border-radius:17px;background:linear-gradient(140deg,#fffafb,#e7d6f9 67%,#d6d9fb);box-shadow:0 6px 18px #19112944}
+[data-design=prism] #stage .root-wallet{background:linear-gradient(135deg,#554571,#382947);border-color:#f4d2fb}
+[data-design=prism] .map-wallet .rank-label{border-radius:20px;background:#a487c72e;padding:1px 7px}
+[data-design=prism] #stage .map-wallet strong{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(19px,2.3vw,29px);letter-spacing:-.035em}
+[data-design=prism] #stage .branch-toggle{border-radius:20px;padding-inline:10px}
+@media(max-width:600px){main{margin:16px auto 32px;padding:0 10px}.app-head{gap:8px}.app-head h1{font-size:26px}.app-head>p:first-child{font-size:12px}
+nav{gap:4px;margin:12px 0 10px}nav button{min-height:38px;padding:6px 9px;font-size:14px}section,#org{padding:11px 8px}
+#tree.home-map{height:375px}#org-context{font-size:12px}#picked{font-size:12px}
+#stage .map-wallet{padding:7px 4px;gap:3px}#stage .map-wallet strong{font-size:clamp(11px,3.7vw,20px)}#stage .map-wallet .wallet-pick{font-size:13px}
+#stage .map-wallet .branch-toggle{font-size:11px;min-height:25px}#stage .map-wallet .unit-label{font-size:10px}
+[data-design=prism] #stage .map-wallet strong{font-size:clamp(14px,4.2vw,22px)}[data-design=atlas] #stage .map-wallet{padding-left:6px}}
+
+#stage .team-trend{display:grid;gap:1px;order:1;font:11px/1.25 system-ui;color:inherit}
+#stage .team-trend b{font-size:14px}
+#stage .team-trend small{font-size:10px;color:inherit;white-space:nowrap}
+#trend-control{font-size:13px}
+#tree.home-map{height:clamp(490px,76vh,830px)}
+
+.trend-key{display:flex;align-items:center;gap:10px;font:500 12px/1.6 system-ui;color:#575365;background:#fff;width:fit-content;padding:3px 8px;border-radius:5px}
+.trend-key span:nth-child(1){color:#076a46}.trend-key span:nth-child(2){color:#ae283c}
