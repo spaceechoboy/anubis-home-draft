@@ -117,7 +117,7 @@ sc.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM.matches) r
   sb.style.setProperty('--ry',u*30+'deg'); sb.style.setProperty('--rx',-v*20+'deg'); sb.querySelector('.sym').style.setProperty('--sx',(.5-u)*160+'%'); });
 sc.addEventListener('pointerleave',()=>{ sb.style.removeProperty('--ry'); sb.style.removeProperty('--rx'); });
 }},
-"h3":{css:"#mh .art{height:372px}\n#mh .symbtn{position:absolute;left:22px;top:44px;width:172px;padding:0;border:0;background:none;cursor:pointer;\n  touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}\n#mh .symbtn:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:14px}\n#mh .symbox{width:100%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s var(--ease)}\n#mh .h3sym{width:100%;filter:drop-shadow(0 0 1px rgba(210,250,160,.6));\n  background:\n    linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 49%,rgba(255,255,255,.1) 53%,transparent 60%) 0 0/250% 250% no-repeat,\n    linear-gradient(180deg,#a8ea68,#8fd84c)}\n#mh .symwrap{perspective:600px;filter:drop-shadow(0 0 12px rgba(155,227,86,.28)) drop-shadow(0 30px 24px rgba(0,0,0,.6))}\n@media (prefers-reduced-motion:no-preference){#mh .h3sym{animation:sweep3 5.5s ease-in-out infinite}}\n@keyframes sweep3{0%{background-position:120% 120%,0 0}55%,100%{background-position:-20% -20%,0 0}}\n@media (prefers-reduced-motion:no-preference){#mh .h3sym.shine{animation:tap3 .9s ease-out}}\n@keyframes tap3{from{background-position:120% 120%,0 0}to{background-position:-20% -20%,0 0}}\n#mh .tile{left:calc(var(--x) - var(--s)/2);top:calc(var(--y) - var(--s)/2);width:var(--s);will-change:transform}\n#mh .tile.big{padding:4px;border-radius:21px}\n#mh .tile.big .ic{border-radius:16px}\n#mh .tile.big .pr{border-radius:26px}\n@media (prefers-reduced-motion:reduce){#mh .tile.tap{box-shadow:0 0 0 3px var(--lime)}}\n#mh .tile{transition:scale .28s var(--ease)}\n@media (hover:hover) and (pointer:fine){#mh .tile:hover{scale:1.12;z-index:2}}",html:"<div class=\"art\">\n  <button class=\"symbtn\" id=\"symbtn\" aria-label=\"아누비스 가이드 심볼\"><div class=\"symwrap\"><div class=\"symbox\" aria-hidden=\"true\"><div class=\"sym h3sym\"></div></div></div></button>\n  <div id=\"tiles\"></div>\n</div>",init(){
+"h3":{css:"#mh .art{height:372px}\n#mh .symbtn{position:absolute;left:22px;top:44px;width:172px;padding:0;border:0;background:none;cursor:pointer;\n  touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}\n#mh .symbtn:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:14px}\n#mh .symbox{width:100%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s var(--ease)}\n#mh .h3sym{width:100%;filter:drop-shadow(0 0 1px rgba(210,250,160,.6));\n  \n  background:\n    radial-gradient(circle 120px at var(--sx,-200px) var(--sy,-200px),rgb(255 255 255/calc(var(--si,0)*.72)),rgb(255 255 255/0) 100%),\n    linear-gradient(180deg,#a8ea68,#8fd84c)}\n#mh .symwrap{perspective:600px;filter:drop-shadow(0 0 12px rgba(155,227,86,.28)) drop-shadow(0 30px 24px rgba(0,0,0,.6))}\n#mh .tile{--la:0deg;--li:0;background:linear-gradient(#0c1110,#0c1110) padding-box,\n  conic-gradient(from 210deg,#7d858a,#40464a 22%,#6b7277 45%,#3a4044 70%,#7d858a) border-box}\n#mh .tile::after{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;\n  background:conic-gradient(from calc(var(--la) - 70deg),rgb(255 255 255/0) 0deg,rgb(244 250 255/calc(var(--li)*.98)) 70deg,rgb(255 255 255/0) 140deg);\n  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}\n#mh .tile .ic{position:relative}\n#mh .tile .ic::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  background:radial-gradient(130% 130% at var(--fx,50%) var(--fy,-30%),rgb(255 255 255/calc(var(--li)*.11)),rgb(255 255 255/0) 60%)}\n#mh .tile{left:calc(var(--x) - var(--s)/2);top:calc(var(--y) - var(--s)/2);width:var(--s);will-change:transform}\n#mh .tile.big{padding:4px;border-radius:21px}\n#mh .tile.big .ic{border-radius:16px}\n#mh .tile.big .pr{border-radius:26px}\n@media (prefers-reduced-motion:reduce){#mh .tile.tap{box-shadow:0 0 0 3px var(--lime)}}\n#mh .tile{transition:scale .28s var(--ease)}\n@media (hover:hover) and (pointer:fine){#mh .tile:hover{scale:1.12;z-index:2}}",html:"<div class=\"art\">\n  <button class=\"symbtn\" id=\"symbtn\" aria-label=\"아누비스 가이드 심볼\"><div class=\"symwrap\"><div class=\"symbox\" aria-hidden=\"true\"><div class=\"sym h3sym\"></div></div></div></button>\n  <div id=\"tiles\"></div>\n</div>",init(){
 
 // [가운데 x, 가운데 y, 크기] — 390 폭 기준. 오른쪽 끝 + 떠다님 폭이 화면 안에 들도록
 const L={helix:[296,74,82],chain:[212,44,52],astra:[250,178,64],rocket:[344,190,54],thumb:[200,270,58],awake:[300,294,72]};
@@ -134,8 +134,21 @@ host.addEventListener('pointerdown',e=>{const el=e.target.closest('.tile'); if(e
 host.addEventListener('pointerup',e=>{T.forEach(t=>t.ts=1)}); host.addEventListener('pointercancel',()=>T.forEach(t=>t.ts=1));
 // 심볼: 누르면 빛이 한 번 빠르게 지나감, 마우스는 기울기 따라감(A와 같은 규칙)
 const sbn=document.getElementById('symbtn'), sbx=sbn.querySelector('.symbox'), s3=sbx.querySelector('.sym');
-let shT=0; sbn.addEventListener('click',()=>{ s3.classList.remove('shine'); void s3.offsetWidth; s3.classList.add('shine'); clearTimeout(shT); shT=setTimeout(()=>s3.classList.remove('shine'),1000); });
-s3.addEventListener('animationend',e=>{ if(e.animationName==='tap3') s3.classList.remove('shine'); });
+// ── 장면 공용 광원(12.06 실험): 심볼과 상자가 한 공간에 있고, 광원 하나가 왼쪽 위에서 오른쪽 아래로 지나간다.
+//    지나가는 4.8초 + 쉬는 3.4초. 각 물체는 광원과의 거리로 밝기, 방향으로 밝은 테두리 쪽이 정해진다(따로 도는 빛 없음).
+const PASS=4800, REST=3400, CYC=PASS+REST; let lt0=performance.now()-PASS*.15;
+const SB={x:22,y:44,w:172,h:229};   // 심볼 상자(390 기준 배치와 같음)
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+function light(now){ const u=((now-lt0)%CYC)/PASS; if(u>1) return null; const e=ease(u); return {x:-90+e*560, y:-10+e*360}; }
+function shade(L){
+  if(!L){ s3.style.setProperty('--si',0); T.forEach(t=>t.el.style.setProperty('--li',0)); return; }
+  const sx=L.x-SB.x, sy=L.y-SB.y, sd=Math.hypot(L.x-(SB.x+SB.w/2), L.y-(SB.y+SB.h/2));
+  s3.style.setProperty('--sx',sx.toFixed(1)+'px'); s3.style.setProperty('--sy',sy.toFixed(1)+'px'); s3.style.setProperty('--si',Math.exp(-(sd*sd)/(2*150*150)).toFixed(3));
+  for(const t of T){ const cx=t.x+t.px, cy=t.y+t.py, dx=L.x-cx, dy=L.y-cy, d=Math.hypot(dx,dy), li=Math.exp(-(d*d)/(2*120*120));
+    t.el.style.setProperty('--la',(Math.atan2(dy,dx)*180/Math.PI+90).toFixed(1)+'deg'); t.el.style.setProperty('--li',li.toFixed(3));
+    t.el.style.setProperty('--fx',(50+Math.max(-1,Math.min(1,dx/t.s))*50).toFixed(0)+'%'); t.el.style.setProperty('--fy',(50+Math.max(-1,Math.min(1,dy/t.s))*50).toFixed(0)+'%'); } }
+// 심볼을 누르면 광원이 처음부터 다시 지나간다(빛 쓰는 방식은 하나로)
+sbn.addEventListener('click',()=>{ lt0=performance.now(); });
 sbn.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM.matches) return; const r=sbn.getBoundingClientRect(), u=(e.clientX-r.left)/r.width-.5, v=(e.clientY-r.top)/r.height-.5;
   sbx.style.setProperty('--ry',u*30+'deg'); sbx.style.setProperty('--rx',-v*20+'deg'); });
 sbn.addEventListener('pointerleave',()=>{ sbx.style.removeProperty('--ry'); sbx.style.removeProperty('--rx'); });
@@ -149,9 +162,10 @@ function step(now){
     const dx=Math.sin(now*t.w1+t.ph)*6, dy=Math.cos(now*t.w2+t.ph*1.3)*5;
     t.el.style.transform=`translate(${(dx+t.px).toFixed(2)}px,${(dy+t.py).toFixed(2)}px) scale(${t.sc.toFixed(3)})`;
   }
+  shade(light(now));
   raf=requestAnimationFrame(step);
 }
-const run=()=>{ cancelAnimationFrame(raf); if(vis && !document.hidden && !RM.matches){ last=performance.now(); raf=requestAnimationFrame(step);} else T.forEach(t=>t.el.style.transform=''); };
+const run=()=>{ cancelAnimationFrame(raf); if(vis && !document.hidden && !RM.matches){ last=performance.now(); raf=requestAnimationFrame(step);} else { T.forEach(t=>t.el.style.transform=''); shade(RM.matches?{x:40,y:20}:null); } };
 new IntersectionObserver(([e])=>{vis=e.isIntersecting; run();}).observe(host);
 document.addEventListener('visibilitychange',run); RM.addEventListener?.('change',run);
 }},

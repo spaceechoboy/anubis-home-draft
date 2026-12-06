@@ -16,6 +16,7 @@ body{background:#080e0d;position:relative;isolation:isolate}
 .lw{max-width:1120px;margin:0 auto;padding:0 32px}
 
 .hero{position:relative;min-height:620px;display:grid;place-items:center;text-align:center;padding:40px 0}
+@media (min-width:1101px){.hero{margin-top:64px}} 
 .hero .in{position:relative;z-index:2;display:grid;justify-items:center;gap:18px;max-width:640px}
 .chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:var(--glass);box-shadow:var(--rim);font:600 .8rem/1 var(--mono);color:var(--t-sec)}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
@@ -642,10 +643,6 @@ body.k2{--page:#101815}body.k3{--page:#192522}body.k4{--page:#232d29}body.k5{--p
 }
 @media (prefers-reduced-motion:reduce){.nw-c{transition:none}.nw-c:hover,.nw-top:hover{transform:none}}
 @media (max-width:359px){.marks .row{gap:10px 4px;padding:0 10px 6px}.marks b{font-size:.8rem}.marks a>span:last-child,.marks a>span:last-child>span{font-size:.56rem}}
-
-#mh .tile.mfx-on{background:#0c1110;border-color:transparent}
-#mh .tile .mfx{position:absolute;inset:-2px;pointer-events:none;z-index:1;border-radius:inherit}
-#mh .tile.mfx-on .ic{position:relative;z-index:4} 
 </style>
 </head>
 <body>
@@ -1191,11 +1188,6 @@ document.getElementById('mtab').innerHTML = [['홈',I.home,'#',1],['시세',I.ch
 })();
 if(mhk!=='x') window.MHERO?.(mhk);
 
-if(mhk==='h3'){ const go=()=>{ const sc=document.createElement('script'); sc.src='metal.js?v=3';  sc.onload=()=>{ const M=window.METALFX; if(!M||!M.supported()) return;
-    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('#mh .tile').forEach(t=>{ t.classList.add('mfx-on'); M.mount(t,{r:parseFloat(getComputedStyle(t).borderRadius)||17, paused:still}); }); };
-  document.head.appendChild(sc); };
-  ('requestIdleCallback' in window) ? requestIdleCallback(go,{timeout:1500}) : setTimeout(go,600); }
 const protoHtml = () => `<span class="g"><span>모바일 히어로</span>${Object.entries(MH).map(([k,n])=>`<a href="${link('mh',k)}" aria-current="${k===mhk}" title="${n}">${k.toUpperCase()}</a>`).join('')}</span>`; 
 (()=>{ const im=document.querySelector('.orb img.s3d'); if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const still=im.getAttribute('src'), loop=im.dataset.loop; let pre=null;
